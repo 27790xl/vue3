@@ -1,24 +1,34 @@
 <script setup>
-import { ref, onMounted, onUnmounted, computed } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
+import img1 from '@/assets/images/1.jpg'
+import img2 from '@/assets/images/2.png'
+import img3 from '@/assets/images/3.jpg'
+import img4 from '@/assets/images/4.png'
 
 const slides = [
   {
-    bg: ['#1a3a4a', '#2d5a6a'],
-    title: '蜿蜒的柳江',
-    subtitle: '群山环抱之中，江水如丝带般穿城而过，勾勒出一幅动人的山水画卷',
-    label: '柳州 · 广西',
+    image: img1,
+    title: '百里柳江，百里画廊',
+    subtitle: '群山环抱之中，柳江如碧绿丝带穿城而过，勾勒出山水工业城的壮美画卷',
+    label: '柳州全景',
   },
   {
-    bg: ['#3a5a40', '#4a7a50'],
-    title: '龙脊梯田',
-    subtitle: '层层叠叠的曲线盘绕山间，光影交错间尽显千年农耕之美',
-    label: '桂林 · 龙胜',
+    image: img2,
+    title: '文慧桥夜色',
+    subtitle: '灯火璀璨的文慧桥横跨柳江，倒影如星河坠入水面，夜色中的柳州更显温柔',
+    label: '文慧桥 · 柳江夜景',
   },
   {
-    bg: ['#4a3a2a', '#6a5a3a'],
-    title: '黄山云海',
-    subtitle: '奇松怪石隐现于翻涌云涛之中，恍若仙境落入人间',
-    label: '黄山 · 安徽',
+    image: img3,
+    title: '晚霞映龙城',
+    subtitle: '粉色霞光铺满天际，整个柳州城笼罩在温柔的暮色之中，如梦似幻',
+    label: '柳州晚霞',
+  },
+  {
+    image: img4,
+    title: '窑埠古镇 · 紫荆花开',
+    subtitle: '四月紫荆花盛开时节，粉白花海与古镇青砖黛瓦相映成趣，尽显岭南风情',
+    label: '窑埠古镇 · 紫荆花',
   },
 ]
 
@@ -69,9 +79,7 @@ function resetTimer() { startAuto() }
         <div
           :key="current"
           class="slide"
-          :style="{
-            background: `linear-gradient(135deg, ${slides[current].bg[0]}, ${slides[current].bg[1]})`,
-          }"
+          :style="{ backgroundImage: `url(${slides[current].image})` }"
         >
           <!-- 遮罩 -->
           <div class="overlay" />
@@ -117,9 +125,9 @@ function resetTimer() { startAuto() }
 .carousel {
   position: relative;
   width: 100%;
-  height: 55vh;
-  min-height: 320px;
-  max-height: 66vh;
+  height: 85vh;
+  min-height: 360px;
+  max-height: 92vh;
   overflow: hidden;
   border-radius: 20px;
   margin: 0 16px;
@@ -128,8 +136,7 @@ function resetTimer() { startAuto() }
 
 @media (min-width: 768px) {
   .carousel {
-    height: 60vh;
-    max-height: 66vh;
+    height: 88vh;
     border-radius: 32px;
     margin: 0 24px;
     width: calc(100% - 48px);
@@ -149,6 +156,8 @@ function resetTimer() { startAuto() }
   display: flex;
   align-items: center;
   justify-content: center;
+  background-size: cover;
+  background-position: center;
 }
 
 .overlay {
