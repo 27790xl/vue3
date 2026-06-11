@@ -1,5 +1,6 @@
 <script setup>
 import NavBar from './components/NavBar.vue'
+import SiteFooter from './components/SiteFooter.vue'
 </script>
 
 <template>
@@ -7,4 +8,5 @@ import NavBar from './components/NavBar.vue'
   <main>
     <RouterView />
   </main>
+  <SiteFooter />
 </template>

@@ -4,13 +4,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --port 9267 --host 0.0.0.0",
+    "dev": "vite --port 59267 --host 0.0.0.0",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/noto-sans-sc": "^5.2.10",
     "element-plus": "^2.14.0",
+    "fuse.js": "^7.4.2",
     "pinia": "^3.0.4",
+    "pinyin-pro": "^3.28.1",
     "vue": "^3.5.32",
     "vue-router": "^5.0.4"
   },

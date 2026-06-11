@@ -14,6 +14,18 @@ dist-ssr
 coverage
 *.local
 
+# Package manager temp
+pnpm-lock.yaml.bak
+package-lock.json
+.npmrc
+.pnpm
+
+# Cache / temp
+*.cache
+.temp
+tmp/
+temp/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -25,17 +37,16 @@ coverage
 *.sw?
 
 *.tsbuildinfo
-
 .eslintcache
-
-# Cypress
-/cypress/videos/
-/cypress/screenshots/
-
-# Vitest
-__screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
 /.vscode/
-/public/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# OS
+Thumbs.db
