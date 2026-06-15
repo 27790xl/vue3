@@ -10,6 +10,7 @@ const props = defineProps({
   detail: { type: String, default: '' },
   tag: { type: String, default: '' },
   rating: { type: Number, default: 0 },
+  link: { type: String, default: '' },
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -61,6 +62,7 @@ function close() {
                 <span class="stars">★ {{ rating }}</span>
                 <span class="sep">|</span>
                 <span class="location">柳州 · 广西</span>
+                <a v-if="link" :href="link" target="_blank" rel="noopener" class="detail-link">查看详情 →</a>
               </div>
               <p class="modal-detail">{{ detail }}</p>
             </div>
@@ -204,7 +206,17 @@ function close() {
 .location {
   font-size: 13px;
   color: #94a3b8;
+  flex: 1;
 }
+.detail-link {
+  font-size: 13px;
+  font-weight: 500;
+  color: #00bfff;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.detail-link:hover { color: #0ea5e9; }
 
 .modal-detail {
   font-size: 15px;
