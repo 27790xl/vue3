@@ -1,7 +1,7 @@
 <script setup>
 import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import logoImg from '@/assets/logo/mountain-river.png'
+import logoImg from '@/assets/logo/liu-logo.jpg'
 import DrawerNotifications from '@/components/DrawerNotifications.vue'
 import DrawerUser from '@/components/DrawerUser.vue'
 
@@ -42,9 +42,9 @@ function navigate(index) {
     <div class="max-w-7xl mx-auto flex items-center justify-between h-14 md:h-16 px-5 md:px-8 lg:px-10">
       <!-- 左：logo -->
       <router-link to="/" class="flex items-center gap-2 shrink-0 mr-4 hover:opacity-80 transition-opacity">
-        <img :src="logoImg" alt="山行"
-          class="w-8 h-8 md:w-9 md:h-9 rounded-md object-cover shadow-[0_2px_6px_rgba(0,191,255,0.15)]" />
-        <span class="text-lg md:text-xl font-bold text-sky-400 tracking-[0.15em]">山行</span>
+        <img :src="logoImg" alt="遇见柳州"
+          class="w-8 h-8 md:w-9 md:h-9 rounded-full object-cover shadow-[0_2px_6px_rgba(0,191,255,0.2)]" />
+        <span class="text-lg md:text-xl font-bold text-sky-400 tracking-[0.15em]">遇见柳州</span>
       </router-link>
 
       <!-- 中：导航 -->

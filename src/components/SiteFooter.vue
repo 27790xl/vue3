@@ -7,7 +7,7 @@
       <div class="footer-top">
         <!-- 品牌简介 -->
         <div class="footer-brand">
-          <h3 class="brand-text">山行</h3>
+          <h3 class="brand-text">遇见柳州</h3>
           <p class="brand-desc">
             探索柳州的神奇魅力，壮丽的喀斯特山峰与蜿蜒的柳江相遇，每个角落都弥漫着螺蛳粉的香气。
           </p>
@@ -42,7 +42,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p class="copyright">© 2026 山行旅行 · 探索柳州，从这里开始</p>
+        <p class="copyright">© 2026 遇见柳州 · 探索柳州，从这里开始</p>
         <div class="legal-links">
           <a href="#privacy">隐私政策</a>
           <a href="#terms">服务条款</a>

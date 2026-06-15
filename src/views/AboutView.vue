@@ -11,7 +11,7 @@ const message = ref('')
     <!-- 顶部 Banner -->
     <section class="bg-gradient-to-br from-slate-800 via-blue-900 to-slate-900 text-white">
       <div class="max-w-7xl mx-auto px-5 md:px-8 py-20">
-        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">关于山行</h1>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">关于遇见柳州</h1>
         <p class="text-lg md:text-xl text-blue-200 mb-8">探索柳州，从这里开始</p>
         <div class="flex flex-wrap gap-3">
           <span class="px-5 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium border border-white/10 hover:bg-white/20 transition-colors cursor-pointer">旅行</span>
@@ -25,9 +25,9 @@ const message = ref('')
     <!-- 项目介绍区 -->
     <section class="bg-white">
       <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 text-center">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">关于山行 🏔️</h2>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">关于我们</h2>
         <p class="text-gray-600 text-lg leading-relaxed max-w-3xl mx-auto">
-          山行是一个专注于柳州城市探索的旅行平台，致力于发现和分享柳州的山水之美、人文之韵、美食之魂。从百里柳江到龙潭公园，从紫荆花海到螺蛳粉香，我们用脚步丈量龙城的每一个角落。
+          遇见柳州是一个专注于柳州城市探索的旅行平台，致力于发现和分享柳州的山水之美、人文之韵、美食之魂。从百里柳江到龙潭公园，从紫荆花海到螺蛳粉香，我们用脚步丈量龙城的每一个角落。
         </p>
       </div>
     </section>
@@ -111,7 +111,7 @@ const message = ref('')
     <section class="bg-gradient-to-r from-slate-800 to-slate-900 text-white">
       <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 text-center">
         <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">一起来探索柳州吧！</h2>
-        <p class="text-blue-200 text-lg">山行与你同行，发现龙城之美</p>
+        <p class="text-blue-200 text-lg">遇见柳州与你同行，发现龙城之美</p>
       </div>
     </section>
   </div>
