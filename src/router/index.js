@@ -7,6 +7,7 @@ import FoodView from '../views/FoodView.vue'
 import CultureView from '../views/CultureView.vue'
 import CityView from '../views/CityView.vue'
 import AboutView from '../views/AboutView.vue'
+import NotFoundView from '../views/NotFoundView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -20,6 +21,7 @@ const router = createRouter({
     { path: '/city', name: 'city', component: CityView },
     { path: '/about', name: 'about', component: AboutView },
     { path: '/search', name: 'search', component: SearchView },
+    { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView },
   ],
 })
 

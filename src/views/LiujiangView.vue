@@ -61,12 +61,35 @@ const spots = [
     tag: '特色体验',
     rating: 4.9,
   },
+  {
+    gradient: 'linear-gradient(135deg, #be123c, #f43f5e)',
+    title: '凤凰岭大桥',
+    desc: '侗族鼓楼造型，紫荆花季最美的桥',
+    detail: '凤凰岭大桥是柳州最年轻也最具民族特色的大桥，主塔采用侗族鼓楼造型，五个桥塔高低错落，寓意"五谷丰登"。每年3-4月紫荆花季，大桥两侧粉白花海与鼓楼造型交相辉映，成为柳州最热门的拍照打卡地。夜间桥塔亮起暖黄灯光，倒映江面，宛如侗乡鼓楼在水中的倒影。',
+    tag: '城市地标',
+    rating: 4.7,
+  },
+  {
+    gradient: 'linear-gradient(135deg, #1e3a5f, #6366f1)',
+    title: '广雅大桥',
+    desc: '夜景灯光秀，与文慧桥遥相呼应',
+    detail: '广雅大桥是连接柳州市中心与柳南片区的关键过江通道，斜拉索结构简洁有力。夜幕降临后，桥体上演多彩灯光秀，色彩随音乐节奏变换，与江面粼粼波光相映成趣。从文慧桥远眺广雅大桥，两座大桥的灯光秀遥相呼应，共同构成柳江夜景的双子地标。',
+    tag: '城市地标',
+    rating: 4.6,
+  },
 ]
 
 function openDetail(spot) {
   currentSpot.value = spot
   showModal.value = true
 }
+
+/* ===== 水上公交/夜游时刻表 ===== */
+const schedule = [
+  { type: '日间班', time: '09:00 / 11:00 / 14:00 / 16:00', price: '¥3 / 人', duration: '约 40 分钟', color: 'linear-gradient(135deg, #0ea5e9, #06b6d4)' },
+  { type: '傍晚班', time: '18:00', price: '¥5 / 人', duration: '约 50 分钟', color: 'linear-gradient(135deg, #f59e0b, #ea580c)' },
+  { type: '夜游班', time: '20:00', price: '¥60 / 人', duration: '约 60 分钟', color: 'linear-gradient(135deg, #7c3aed, #a855f7)' },
+]
 </script>
 
 <template>
@@ -162,6 +185,51 @@ function openDetail(spot) {
       </div>
     </section>
 
+    <!-- ===== 船游时刻表 ===== -->
+    <section class="max-w-7xl mx-auto px-5 md:px-8 py-12">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-3">水上公交 & 夜游时刻表</h2>
+        <p class="text-slate-500">参考时刻,以东堤码头现场公布为准</p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="hidden md:grid grid-cols-4 gap-0 bg-sky-50 border-b border-sky-100 text-sm font-bold text-sky-900">
+          <div class="px-6 py-4">班次类型</div>
+          <div class="px-6 py-4">发船时间</div>
+          <div class="px-6 py-4">票价</div>
+          <div class="px-6 py-4">建议时长</div>
+        </div>
+
+        <div
+          v-for="(s, i) in schedule"
+          :key="s.type"
+          class="schedule-row"
+          :class="i < schedule.length - 1 ? 'border-b border-gray-100' : ''"
+        >
+          <div class="schedule-cell">
+            <span class="schedule-cell-label md:hidden">班次</span>
+            <span class="schedule-type" :style="{ background: s.color }">{{ s.type }}</span>
+          </div>
+          <div class="schedule-cell">
+            <span class="schedule-cell-label md:hidden">时间</span>
+            <span class="font-bold text-slate-800">{{ s.time }}</span>
+          </div>
+          <div class="schedule-cell">
+            <span class="schedule-cell-label md:hidden">票价</span>
+            <span class="text-cyan-600 font-bold">{{ s.price }}</span>
+          </div>
+          <div class="schedule-cell">
+            <span class="schedule-cell-label md:hidden">时长</span>
+            <span class="text-slate-600">{{ s.duration }}</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-400 text-center mt-4">
+        * 夜游班次仅周五至周日及节假日开放 · 末班发船前 30 分钟停止售票
+      </p>
+    </section>
+
     <!-- ===== 柳江文化区 ===== -->
     <section class="max-w-7xl mx-auto px-5 md:px-8 py-12">
       <div class="bg-sky-50 rounded-2xl p-8 md:p-12">
@@ -214,6 +282,9 @@ function openDetail(spot) {
       :tag="currentSpot.tag"
       :rating="currentSpot.rating"
     />
+
+    <!-- 回到顶部 -->
+    <el-backtop :right="24" :bottom="40" />
   </div>
 </template>
 
@@ -284,5 +355,61 @@ function openDetail(spot) {
   font-size: 13px;
   color: rgba(255, 255, 255, 0.85);
   line-height: 1.4;
+}
+
+/* ===== 时刻表 ===== */
+.schedule-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .schedule-row {
+    grid-template-columns: 1.4fr 1.6fr 1fr 1fr;
+    align-items: center;
+  }
+}
+
+.schedule-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  .schedule-cell {
+    border-bottom: none;
+    padding: 16px 24px;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+}
+
+.schedule-cell:last-child {
+  border-bottom: none;
+}
+
+.schedule-cell-label {
+  font-size: 12px;
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .schedule-cell-label { display: none; }
+}
+
+.schedule-type {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
 }
 </style>

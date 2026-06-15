@@ -236,6 +236,9 @@ function openDetail(food) {
       :tag="currentFood.tag"
       :rating="currentFood.rating"
     />
+
+    <!-- 回到顶部 -->
+    <el-backtop :right="24" :bottom="40" />
   </div>
 </template>
 

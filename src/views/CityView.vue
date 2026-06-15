@@ -253,8 +253,27 @@ function openModal(item) {
       </div>
     </section>
 
-    <!-- 底部留白 -->
-    <div class="pb-12"></div>
+    <!-- ==================== 底部 CTA ==================== -->
+    <section class="max-w-7xl mx-auto px-5 md:px-8 py-12 mb-8">
+      <div class="rounded-3xl p-10 md:p-16 text-center"
+           style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 50%, #67e8f9 100%);">
+        <h2 class="text-2xl md:text-4xl font-extrabold text-white mb-4">
+          欢迎来到柳州
+        </h2>
+        <p class="text-cyan-50/90 mb-8 max-w-lg mx-auto text-base md:text-lg">
+          山水与工业共生,宜居与宜游并存
+        </p>
+        <router-link to="/landscapes"
+          class="inline-flex items-center gap-2 px-10 py-4 rounded-full text-lg font-bold
+                 text-cyan-700 shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95"
+          style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
+          立即开启柳州之旅 →
+        </router-link>
+      </div>
+    </section>
+
+    <!-- 回到顶部 -->
+    <el-backtop :right="24" :bottom="40" />
   </div>
 </template>
 

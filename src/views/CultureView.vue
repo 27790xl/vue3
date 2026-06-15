@@ -265,6 +265,35 @@ function openDetail(item) {
       </div>
     </section>
 
+    <!-- ===== 底部 CTA ===== -->
+    <section class="max-w-7xl mx-auto px-5 md:px-8 py-12 mb-8">
+      <div class="rounded-3xl p-10 md:p-16 text-center"
+           style="background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 50%, #a855f7 100%);">
+        <h2 class="text-2xl md:text-4xl font-extrabold text-white mb-4">
+          沉浸柳州,体验千年文化
+        </h2>
+        <p class="text-purple-100 mb-8 max-w-lg mx-auto text-base md:text-lg">
+          从侗族大歌到螺蛳粉非遗,亲手触摸这座城市的文化脉搏
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <router-link to="/food"
+            class="inline-flex items-center gap-2 px-8 py-3 md:px-10 md:py-4 rounded-full text-base md:text-lg font-bold
+                   text-purple-700 shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95"
+            style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
+            品味柳州美食
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </router-link>
+          <router-link to="/landscapes"
+            class="inline-flex items-center gap-2 px-8 py-3 md:px-10 md:py-4 rounded-full text-base md:text-lg font-bold
+                   text-white border-2 border-white/30 hover:bg-white/10 transition-all">
+            探索更多路线
+          </router-link>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== CardModal ===== -->
     <CardModal
       v-model="showModal"
@@ -275,6 +304,9 @@ function openDetail(item) {
       :tag="currentItem.tag"
       :rating="currentItem.rating"
     />
+
+    <!-- 回到顶部 -->
+    <el-backtop :right="24" :bottom="40" />
   </div>
 </template>
 

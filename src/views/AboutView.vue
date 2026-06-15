@@ -1,9 +1,88 @@
 <script setup>
 import { ref } from 'vue'
+import { ElMessage } from 'element-plus'
 
 const name = ref('')
 const email = ref('')
 const message = ref('')
+
+const submitting = ref(false)
+
+/* ===== 项目时间线 ===== */
+const timeline = [
+  {
+    time: '2024 Q3',
+    title: '项目立项',
+    desc: '确定以"遇见柳州"为品牌,聚焦柳州城市探索主题',
+    color: '#0891b2',
+  },
+  {
+    time: '2024 Q4',
+    title: '首页 V1 上线',
+    desc: '完成首页拼装:轮播、搜索、美食、体验、路线、评价八大模块',
+    color: '#7c3aed',
+  },
+  {
+    time: '2025 Q1',
+    title: '五大主题页',
+    desc: '并行建设柳江、美食、文化、城市、关于页面,导航三栏布局',
+    color: '#ea580c',
+  },
+  {
+    time: '2025 Q2',
+    title: '组件化重构',
+    desc: '数据统计、轮播图等模块拆分为独立组件,样式风格统一',
+    color: '#059669',
+  },
+  {
+    time: '2025 Q3',
+    title: '搜索功能',
+    desc: '集成 Fuse.js 模糊搜索,支持拼音匹配,接入全站内容数据',
+    color: '#db2777',
+  },
+  {
+    time: '2025 Q4',
+    title: '打磨与发布',
+    desc: '全站 CTA、滚动出现、404 页、回到顶部等收尾优化',
+    color: '#0ea5e9',
+  },
+]
+
+/* ===== 资料源 ===== */
+const sources = [
+  { name: '柳州市政府门户网站', desc: '官方权威数据 · GDP、人口、产业', icon: '🏛️' },
+  { name: '百度百科', desc: '景点基础信息', icon: '📖' },
+  { name: '携程攻略', desc: '实用行程参考', icon: '✈️' },
+  { name: '柳州文旅局', desc: '节庆、活动、文化', icon: '🎭' },
+  { name: '程阳八寨官网', desc: '侗族文化深度资料', icon: '🏯' },
+  { name: '本地人推荐', desc: '美食、街区、体验', icon: '🍜' },
+]
+
+function handleSubmit() {
+  if (!name.value.trim() || !message.value.trim()) {
+    ElMessage.warning('请填写姓名和留言内容')
+    return
+  }
+
+  submitting.value = true
+  // 模拟提交,实际可对接后端 / 腾讯问卷 / 邮件
+  setTimeout(() => {
+    const records = JSON.parse(localStorage.getItem('feedback_records') || '[]')
+    records.push({
+      name: name.value,
+      email: email.value,
+      message: message.value,
+      time: new Date().toISOString(),
+    })
+    localStorage.setItem('feedback_records', JSON.stringify(records))
+
+    ElMessage.success('已收到您的反馈,谢谢!')
+    name.value = ''
+    email.value = ''
+    message.value = ''
+    submitting.value = false
+  }, 600)
+}
 </script>
 
 <template>
@@ -12,7 +91,7 @@ const message = ref('')
     <section class="bg-gradient-to-br from-slate-800 via-blue-900 to-slate-900 text-white">
       <div class="max-w-7xl mx-auto px-5 md:px-8 py-20">
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">关于遇见柳州</h1>
-        <p class="text-lg md:text-xl text-blue-200 mb-8">探索柳州，从这里开始</p>
+        <p class="text-lg md:text-xl text-blue-200 mb-8">探索柳州,这里开始</p>
         <div class="flex flex-wrap gap-3">
           <span class="px-5 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium border border-white/10 hover:bg-white/20 transition-colors cursor-pointer">旅行</span>
           <span class="px-5 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium border border-white/10 hover:bg-white/20 transition-colors cursor-pointer">文化</span>
@@ -27,7 +106,7 @@ const message = ref('')
       <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 text-center">
         <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">关于我们</h2>
         <p class="text-gray-600 text-lg leading-relaxed max-w-3xl mx-auto">
-          遇见柳州是一个专注于柳州城市探索的旅行平台，致力于发现和分享柳州的山水之美、人文之韵、美食之魂。从百里柳江到龙潭公园，从紫荆花海到螺蛳粉香，我们用脚步丈量龙城的每一个角落。
+          遇见柳州是一个专注于柳州城市探索的旅行平台,致力于发现和分享柳州的山水之美、人文之韵、美食之魂。从百里柳江到龙潭公园,从紫荆花海到螺蛳粉香,我们用脚步丈量龙城的每一个角落。
         </p>
       </div>
     </section>
@@ -35,42 +114,133 @@ const message = ref('')
     <!-- 技术栈区 -->
     <section class="bg-gray-50">
       <div class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">技术栈</h2>
+          <p class="text-gray-500">现代化前端工程实践</p>
+        </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- 前端框架 -->
           <div class="h-[180px] rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow">
             <p class="text-white text-xl font-bold tracking-wide">前端框架 Vue 3 + Vite</p>
           </div>
-          <!-- UI 风格 -->
           <div class="h-[180px] rounded-2xl bg-gradient-to-br from-violet-400 to-purple-600 flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow">
-            <p class="text-white text-xl font-bold tracking-wide">UI 风格 Tailwind CSS + Element Plus</p>
+            <p class="text-white text-xl font-bold tracking-wide">UI 风格 Tailwind + Element Plus</p>
           </div>
-          <!-- 构建工具 -->
           <div class="h-[180px] rounded-2xl bg-gradient-to-br from-orange-400 to-rose-500 flex items-center justify-center shadow-lg hover:shadow-xl transition-shadow">
-            <p class="text-white text-xl font-bold tracking-wide">构建工具 pnpm + Vite + GitHub</p>
+            <p class="text-white text-xl font-bold tracking-wide">构建工具 pnpm + Git</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 数据来源区 -->
+    <!-- 项目时间线 -->
     <section class="bg-white">
       <div class="max-w-7xl mx-auto px-5 md:px-8 py-16">
-        <div class="max-w-3xl mx-auto bg-blue-50 border border-blue-100 rounded-2xl px-8 py-10">
-          <h3 class="text-xl font-bold text-gray-800 mb-4">数据来源</h3>
-          <p class="text-gray-600 leading-relaxed">
-            所有景点信息和美食数据来源于百度百科、携程攻略、柳州旅游官方及本地人推荐，力求真实可信。
-          </p>
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">项目时间线</h2>
+          <p class="text-gray-500">遇见柳州 · 持续迭代中</p>
+        </div>
+
+        <div class="relative max-w-3xl mx-auto">
+          <!-- 中线 -->
+          <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-cyan-200 via-purple-200 to-pink-200" />
+
+          <div
+            v-for="(item, i) in timeline"
+            :key="item.time"
+            class="tl-item"
+            :class="i % 2 === 0 ? 'md:pr-[calc(50%+24px)] md:text-right' : 'md:pl-[calc(50%+24px)]'"
+          >
+            <!-- 圆点 -->
+            <div
+              class="tl-dot absolute left-4 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full border-4 border-white shadow-md"
+              :style="{ background: item.color }"
+            />
+
+            <div class="tl-card ml-12 md:ml-0">
+              <span
+                class="inline-block px-3 py-1 rounded-full text-xs font-bold text-white mb-2"
+                :style="{ background: item.color }"
+              >{{ item.time }}</span>
+              <h3 class="text-lg font-bold text-gray-800 mb-1">{{ item.title }}</h3>
+              <p class="text-sm text-gray-500 leading-relaxed">{{ item.desc }}</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 联系反馈区 -->
+    <!-- 贡献指南 -->
+    <section class="bg-gray-50">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl p-8 border border-gray-100">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-500 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-3">贡献内容</h3>
+            <p class="text-gray-600 leading-relaxed mb-4">
+              欢迎推荐你心中的柳州好去处 —— 一处隐秘的螺蛳粉店、一条老街巷、一段非遗故事。
+            </p>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li class="flex gap-2"><span class="text-cyan-500">✓</span> 景点信息补充</li>
+              <li class="flex gap-2"><span class="text-cyan-500">✓</span> 美食探店推荐</li>
+              <li class="flex gap-2"><span class="text-cyan-500">✓</span> 节庆活动信息</li>
+            </ul>
+          </div>
+
+          <div class="bg-white rounded-2xl p-8 border border-gray-100">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-400 to-pink-500 flex items-center justify-center mb-4">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 5.25h.008v.008H12v-.008Z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800 mb-3">报告问题</h3>
+            <p class="text-gray-600 leading-relaxed mb-4">
+              发现错误或不合理之处?请通过下方表单告诉我们,通常 1-3 个工作日内会回复。
+            </p>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li class="flex gap-2"><span class="text-purple-500">✓</span> 信息错误</li>
+              <li class="flex gap-2"><span class="text-purple-500">✓</span> 链接失效</li>
+              <li class="flex gap-2"><span class="text-purple-500">✓</span> 体验问题</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 数据来源 -->
+    <section class="bg-white">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 py-16">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">数据来源</h2>
+          <p class="text-gray-500">所有景点和美食信息来源于以下渠道</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div
+            v-for="s in sources"
+            :key="s.name"
+            class="source-card"
+          >
+            <span class="source-icon">{{ s.icon }}</span>
+            <h4 class="source-name">{{ s.name }}</h4>
+            <p class="source-desc">{{ s.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系反馈 -->
     <section class="bg-gray-50">
       <div class="max-w-7xl mx-auto px-5 md:px-8 py-16">
         <div class="max-w-xl mx-auto">
-          <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">联系反馈</h2>
-          <form class="space-y-5" @submit.prevent>
+          <h2 class="text-3xl font-bold text-gray-900 mb-3 text-center">联系反馈</h2>
+          <p class="text-gray-500 text-center mb-8 text-sm">您的每一条建议,我们都会认真阅读</p>
+          <form class="space-y-5" @submit.prevent="handleSubmit">
             <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1.5">姓名 <span class="text-red-500">*</span></label>
               <input
                 v-model="name"
                 type="text"
@@ -79,6 +249,7 @@ const message = ref('')
               />
             </div>
             <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1.5">邮箱(选填)</label>
               <input
                 v-model="email"
                 type="email"
@@ -87,9 +258,10 @@ const message = ref('')
               />
             </div>
             <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1.5">留言 <span class="text-red-500">*</span></label>
               <textarea
                 v-model="message"
-                rows="4"
+                rows="5"
                 placeholder="请输入您的留言"
                 class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition-shadow text-gray-700 placeholder-gray-400 resize-none"
               ></textarea>
@@ -97,9 +269,10 @@ const message = ref('')
             <div>
               <button
                 type="submit"
-                class="w-full py-3 bg-sky-400 hover:bg-sky-500 text-white font-semibold rounded-xl transition-colors shadow-md hover:shadow-lg"
+                :disabled="submitting"
+                class="w-full py-3 bg-sky-400 hover:bg-sky-500 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-colors shadow-md hover:shadow-lg"
               >
-                提交反馈
+                {{ submitting ? '提交中...' : '提交反馈' }}
               </button>
             </div>
           </form>
@@ -110,13 +283,76 @@ const message = ref('')
     <!-- 底部 CTA -->
     <section class="bg-gradient-to-r from-slate-800 to-slate-900 text-white">
       <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 text-center">
-        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">一起来探索柳州吧！</h2>
-        <p class="text-blue-200 text-lg">遇见柳州与你同行，发现龙城之美</p>
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">一起来探索柳州吧!</h2>
+        <p class="text-blue-200 text-lg mb-8">遇见柳州与你同行,发现龙城之美</p>
+        <router-link
+          to="/landscapes"
+          class="inline-flex items-center gap-2 px-10 py-4 rounded-full text-lg font-bold
+                 text-slate-800 shadow-2xl transition-all duration-300 hover:scale-105"
+          style="background: linear-gradient(135deg, #fef3c7, #fde68a);"
+        >
+          立即开始
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </router-link>
       </div>
     </section>
+
+    <el-backtop :right="24" :bottom="40" />
   </div>
 </template>
 
 <style scoped>
-/* 无需额外样式，全部使用 Tailwind CSS 类 */
+/* ===== 时间线 ===== */
+.tl-item {
+  position: relative;
+  padding: 16px 0;
+}
+
+.tl-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 20px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.tl-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* ===== 数据来源卡 ===== */
+.source-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 18px 12px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+.source-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  border-color: #cbd5e1;
+}
+
+.source-icon {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.source-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 2px;
+}
+
+.source-desc {
+  font-size: 11px;
+  color: #64748b;
+  line-height: 1.4;
+}
 </style>
