@@ -9,11 +9,11 @@ const route = useRoute()
 const router = useRouter()
 
 const navItems = [
-  { name: '自然风光', path: '/landscapes' },
-  { name: '户外探险', path: '/outdoor' },
+  { name: '首页', path: '/landscapes' },
+  { name: '柳江', path: '/liujiang' },
   { name: '美食', path: '/food' },
   { name: '文化', path: '/culture' },
-  { name: '城市', path: '/city' },
+  { name: '魅力', path: '/city' },
   { name: '关于', path: '/about' },
 ]
 
@@ -38,35 +38,35 @@ function navigate(index) {
 
 <template>
   <nav class="fixed top-0 inset-x-0 z-50 bg-white/94 backdrop-blur-md border-b border-sky-400/10">
-    <div class="max-w-7xl mx-auto flex items-center justify-between h-14 md:h-16 px-5 md:px-8 lg:px-12">
-
-      <!-- 品牌 -->
-      <router-link to="/" class="flex items-center gap-2 md:gap-2.5 shrink-0 hover:opacity-80 transition-opacity">
+    <!-- 三栏布局 -->
+    <div class="max-w-7xl mx-auto flex items-center justify-between h-14 md:h-16 px-5 md:px-8 lg:px-10">
+      <!-- 左：logo -->
+      <router-link to="/" class="flex items-center gap-2 shrink-0 mr-4 hover:opacity-80 transition-opacity">
         <img :src="logoImg" alt="山行"
           class="w-8 h-8 md:w-9 md:h-9 rounded-md object-cover shadow-[0_2px_6px_rgba(0,191,255,0.15)]" />
         <span class="text-lg md:text-xl font-bold text-sky-400 tracking-[0.15em]">山行</span>
       </router-link>
 
-      <!-- 桌面导航 -->
-      <ul class="hidden md:flex items-center gap-0.5">
+      <!-- 中：导航 -->
+      <ul class="hidden md:flex items-center justify-center flex-1 gap-0.5">
         <li v-for="(item, index) in navItems" :key="item.name">
           <a :href="item.path"
-            class="relative inline-flex items-center px-3.5 lg:px-4.5 py-2 rounded-full text-sm font-medium
+            class="relative inline-flex items-center px-3 lg:px-4 py-2 rounded-full text-[13px] font-medium
                    text-gray-500 hover:text-sky-400 hover:bg-sky-400/8 transition-all duration-200"
             :class="{ '!text-sky-400 !font-semibold': activeIndex === index }"
             @click.prevent="navigate(index)"
           >
             {{ item.name }}
             <span v-if="activeIndex === index"
-              class="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-4.5 h-0.5 rounded-sm
+              class="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-4 h-0.5 rounded-sm
                      bg-sky-400 shadow-[0_0_8px_rgba(0,191,255,0.25)]"
             />
           </a>
         </li>
       </ul>
 
-      <!-- 右侧图标 -->
-      <div class="flex items-center gap-0.5 shrink-0">
+      <!-- 右：通知 + 头像 + 汉堡 -->
+      <div class="flex items-center gap-1 shrink-0 ml-4">
         <button class="flex items-center justify-center w-9 h-9 rounded-full text-gray-400
                        hover:text-sky-400 hover:bg-sky-400/8 transition-all duration-200" aria-label="通知"
           @click="notiDrawer = true">
@@ -84,7 +84,6 @@ function navigate(index) {
           </svg>
         </button>
 
-        <!-- 汉堡 -->
         <button class="md:hidden flex items-center justify-center w-9 h-9 rounded-full text-gray-400
                        hover:text-sky-400 hover:bg-sky-400/8 transition-all duration-200"
           @click="menuOpen = !menuOpen" aria-label="菜单">
@@ -125,9 +124,6 @@ function navigate(index) {
     </transition>
   </nav>
 
-  <!-- 通知抽屉 -->
   <DrawerNotifications :visible="notiDrawer" @close="notiDrawer = false" />
-
-  <!-- 用户抽屉 -->
   <DrawerUser :visible="userDrawer" @close="userDrawer = false" />
 </template>
