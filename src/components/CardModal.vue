@@ -62,7 +62,10 @@ function close() {
                 <span class="stars">★ {{ rating }}</span>
                 <span class="sep">|</span>
                 <span class="location">柳州 · 广西</span>
-                <a v-if="link" :href="link" target="_blank" rel="noopener" class="detail-link">查看详情 →</a>
+                <a v-if="link" :href="link" target="_blank" rel="noopener" class="detail-link">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="8 12 12 8 16 12"/><line x1="12" y1="16" x2="12" y2="8"/></svg>
+                  高德
+                </a>
               </div>
               <p class="modal-detail">{{ detail }}</p>
             </div>
@@ -209,6 +212,9 @@ function close() {
   flex: 1;
 }
 .detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 13px;
   font-weight: 500;
   color: #00bfff;

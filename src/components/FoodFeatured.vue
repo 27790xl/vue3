@@ -1,5 +1,9 @@
 <script setup>
+import { useRouter } from 'vue-router'
 import expLuosifen from '@/assets/images/exp-luosifen-hot.jpg'
+
+const router = useRouter()
+function goFood() { router.push('/food') }
 </script>
 
 <template>
@@ -26,7 +30,7 @@ import expLuosifen from '@/assets/images/exp-luosifen-hot.jpg'
           <li>香酥花生与腐竹</li>
         </ul>
 
-        <button class="food-cta">探访柳州美食</button>
+        <button class="food-cta" @click="goFood">探访柳州美食</button>
       </div>
     </div>
   </section>

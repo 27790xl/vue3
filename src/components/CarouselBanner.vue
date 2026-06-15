@@ -7,6 +7,12 @@ import img4 from '@/assets/images/4.png'
 
 const slides = [
   {
+    image: img3,
+    title: '晚霞映龙城',
+    subtitle: '粉色霞光铺满天际，整个柳州城笼罩在温柔的暮色之中，如梦似幻',
+    label: '柳州晚霞',
+  },
+  {
     image: img1,
     title: '百里柳江，百里画廊',
     subtitle: '群山环抱之中，柳江如碧绿丝带穿城而过，勾勒出山水工业城的壮美画卷',
@@ -17,12 +23,6 @@ const slides = [
     title: '文慧桥夜色',
     subtitle: '灯火璀璨的文慧桥横跨柳江，倒影如星河坠入水面，夜色中的柳州更显温柔',
     label: '文慧桥 · 柳江夜景',
-  },
-  {
-    image: img3,
-    title: '晚霞映龙城',
-    subtitle: '粉色霞光铺满天际，整个柳州城笼罩在温柔的暮色之中，如梦似幻',
-    label: '柳州晚霞',
   },
   {
     image: img4,

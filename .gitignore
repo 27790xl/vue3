@@ -50,3 +50,6 @@ temp/
 
 # OS
 Thumbs.db
+
+# WorkBuddy workspace memory
+.workbuddy/

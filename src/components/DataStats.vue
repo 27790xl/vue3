@@ -1,34 +1,52 @@
 <script setup>
 import { ref, onMounted } from 'vue'
+import { Coin, ForkSpoon, User } from '@element-plus/icons-vue'
+import CardModal from '@/components/CardModal.vue'
 
 const stats = [
   {
-    value: 12, suffix: '',
-    label: '核心景观', sub: '自然与人文风光',
-    icon: 'mountain',
+    value: 3096, suffix: '亿元',
+    label: '城市GDP', sub: '2025年经济增长6.2%',
+    icon: 'chart',
     bg: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)',
+    detail: '2025年柳州市GDP达3096.91亿元，同比增长6.2%，工业增加值增长8.5%。柳州是广西最大的工业城市，形成了汽车、钢铁、机械为龙头的现代化产业体系，五菱汽车、柳工机械闻名全国。第三产业中，全年接待国内游客超9055万人次，旅游总消费988.37亿元。',
+    gradient: 'linear-gradient(135deg, #2563eb, #60a5fa)',
+    tag: '经济数据',
+    rating: 0,
   },
   {
-    value: 26, suffix: '',
-    label: '公园绿地', sub: '城市天然氧吧',
-    icon: 'tree',
-    bg: 'linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%)',
+    value: 200, suffix: '+',
+    label: '美食种类', sub: '螺蛳粉领衔舌尖盛宴',
+    icon: 'food',
+    bg: 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)',
+    detail: '柳州拥有超过200种特色美食和小吃，以螺蛳粉为首的美食集群享誉全国。从街头巷尾的老字号粉店到五星级酒店的螺蛳宴，以酸笋、腐竹、花生为核心的螺蛳粉文化已成为柳州最亮眼的城市名片。此外，酸嘢、融安滤粉、三江油茶等非遗美食共同构成了柳州丰富多样的饮食文化版图。',
+    gradient: 'linear-gradient(135deg, #ea580c, #f97316)',
+    tag: '美食数据',
+    rating: 0,
   },
   {
-    value: 3, suffix: '',
-    label: '柳江航线', sub: '百里柳江游览',
-    icon: 'boat',
+    value: 5, suffix: '连冠',
+    label: '柳江水质', sub: '全国地表水排名第一',
+    icon: 'water',
     bg: 'linear-gradient(135deg, #cffafe 0%, #a5f3fc 100%)',
+    detail: '柳州自2020年起连续5年获得全国地表水环境质量排名第一。百里柳江水质清澈，常年保持在Ⅱ类以上标准，是柳州这座工业城市绿色转型的最佳证明。柳江流域水环境质量持续领跑全国，成为"工业城市中山水最美，山水城市中工业最强"的典范。',
+    gradient: 'linear-gradient(135deg, #0891b2, #22d3ee)',
+    tag: '环保数据',
+    rating: 0,
   },
   {
-    value: 150, suffix: '万+',
-    label: '年接待游客', sub: '持续增长中',
+    value: 15.8, suffix: '万人次',
+    label: '假日客流峰值', sub: '单日最高接待游客',
     icon: 'people',
     bg: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)',
+    detail: '2025年"五一"假期期间，柳州大龙潭公园单日最高接待游客量突破15.8万人次，创下节假日客流新纪录。柳州春节假期累计接待游客超过603万人次，旅游总消费突破43亿元。每逢节假日，百里柳江夜游、窑埠古镇、螺蛳粉美食街成为全国游客争相打卡的热门目的地。',
+    gradient: 'linear-gradient(135deg, #7c3aed, #a78bfa)',
+    tag: '旅游数据',
+    rating: 0,
   },
 ]
 
-const animated = ref(stats.map(() => 0))
+const animated = ref([0, 0, 0, 0])
 
 function animateNumber(index, target) {
   const duration = 1500
@@ -37,7 +55,7 @@ function animateNumber(index, target) {
     const elapsed = now - start
     const progress = Math.min(elapsed / duration, 1)
     const eased = 1 - Math.pow(1 - progress, 3)
-    animated.value[index] = Math.floor(eased * target)
+    animated.value[index] = target === 15.8 ? +(eased * target).toFixed(1) : Math.floor(eased * target)
     if (progress < 1) requestAnimationFrame(tick)
     else animated.value[index] = target
   }
@@ -60,12 +78,16 @@ onMounted(() => {
   const el = document.querySelector('.stats-section')
   if (el) observer.observe(el)
 })
+
+const modalVisible = ref(false)
+const currentItem = ref(null)
+function openModal(item) { currentItem.value = item; modalVisible.value = true }
 </script>
 
 <template>
   <section class="stats-section">
     <div class="max-w-7xl mx-auto px-5 md:px-8">
-      <div class="text-center mb-10">
+      <div class="mb-10">
         <h2 class="text-2xl md:text-3xl font-bold text-gray-800">柳州的数字</h2>
         <p class="text-gray-500 mt-2 text-sm md:text-base">每一年，越来越多的人选择来到这座山水之城</p>
       </div>
@@ -76,32 +98,15 @@ onMounted(() => {
           :key="s.label"
           class="stat-card"
           :style="{ background: s.bg }"
+          @click="openModal(s)"
         >
           <div class="stat-icon">
-            <!-- 山峰 -->
-            <svg v-if="s.icon === 'mountain'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+            <el-icon v-if="s.icon === 'chart'" :size="24"><Coin /></el-icon>
+            <el-icon v-else-if="s.icon === 'food'" :size="24"><ForkSpoon /></el-icon>
+            <svg v-else-if="s.icon === 'water'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="24" height="24">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
             </svg>
-            <!-- 树 -->
-            <svg v-else-if="s.icon === 'tree'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2 6 9h3l-4 5h3l-3 4h14l-3-4h3l-4-5h3l-6-7z"/>
-              <path d="M12 18v4"/>
-            </svg>
-            <!-- 船 -->
-            <svg v-else-if="s.icon === 'boat'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 20h20"/>
-              <path d="M4 18 8 8h8l4 10"/>
-              <path d="M12 8V4"/>
-              <path d="M9 4h6"/>
-              <path d="M2 14c2 1 4 1 6 0s4-1 6 0 4 1 6 0"/>
-            </svg>
-            <!-- 人物 -->
-            <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="9" cy="7" r="3"/>
-              <circle cx="17" cy="9" r="2"/>
-              <path d="M3 21v-1a6 6 0 0 1 12 0v1"/>
-              <path d="M15 21v-1a4 4 0 0 1 8 0v1"/>
-            </svg>
+            <el-icon v-else :size="24"><User /></el-icon>
           </div>
 
           <div class="stat-number">
@@ -114,6 +119,8 @@ onMounted(() => {
         </div>
       </div>
     </div>
+
+    <CardModal v-model="modalVisible" v-bind="currentItem || {}" />
   </section>
 </template>
 
@@ -142,7 +149,7 @@ onMounted(() => {
   border: 1px solid rgba(255, 255, 255, 0.6);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
   transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-  cursor: default;
+  cursor: pointer;
 }
 .stat-card:hover {
   transform: translateY(-6px);
@@ -172,28 +179,13 @@ onMounted(() => {
   line-height: 1;
   margin-bottom: 12px;
 }
-.number {
-  font-size: 40px;
-  color: #1e293b;
-}
-.suffix {
-  font-size: 18px;
-  color: #00bfff;
-  font-weight: 700;
-}
+.number { font-size: 38px; color: #1e293b; }
+.suffix { font-size: 16px; color: #00bfff; font-weight: 700; }
 @media (min-width: 768px) {
-  .number { font-size: 48px; }
-  .suffix { font-size: 20px; }
+  .number { font-size: 44px; }
+  .suffix { font-size: 18px; }
 }
 
-.stat-label {
-  font-size: 14px;
-  font-weight: 600;
-  color: #334155;
-  margin-bottom: 4px;
-}
-.stat-sub {
-  font-size: 12px;
-  color: #64748b;
-}
+.stat-label { font-size: 14px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+.stat-sub { font-size: 12px; color: #64748b; }
 </style>
