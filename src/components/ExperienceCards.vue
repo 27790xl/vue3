@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import expNightCruise from '@/assets/images/exp-night-cruise.jpg'
 import expMuseum from '@/assets/images/exp-museum.jpg'
 import expLongtan from '@/assets/images/exp-longtan.jpg'
-import expLuosifen from '@/assets/images/exp-luosifen.jpg'
+import expLuosifen from '@/assets/images/exp-luosifen-hot.jpg'
 import CardModal from '@/components/CardModal.vue'
 
 const experiences = [

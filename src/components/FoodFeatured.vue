@@ -1,5 +1,5 @@
 <script setup>
-import expLuosifen from '@/assets/images/exp-luosifen.jpg'
+import expLuosifen from '@/assets/images/exp-luosifen-hot.jpg'
 </script>
 
 <template>
