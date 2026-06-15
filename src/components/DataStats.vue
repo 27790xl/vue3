@@ -8,9 +8,9 @@ const stats = [
     value: 3096, suffix: '亿元',
     label: '城市GDP', sub: '2025年经济增长6.2%',
     icon: 'chart',
-    bg: 'linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)',
+    bg: 'linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)',
     detail: '2025年柳州市GDP达3096.91亿元，同比增长6.2%，工业增加值增长8.5%。柳州是广西最大的工业城市，形成了汽车、钢铁、机械为龙头的现代化产业体系，五菱汽车、柳工机械闻名全国。第三产业中，全年接待国内游客超9055万人次，旅游总消费988.37亿元。',
-    gradient: 'linear-gradient(135deg, #2563eb, #60a5fa)',
+    gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)',
     tag: '经济数据',
     rating: 0,
   },
@@ -18,9 +18,9 @@ const stats = [
     value: 200, suffix: '+',
     label: '美食种类', sub: '螺蛳粉领衔舌尖盛宴',
     icon: 'food',
-    bg: 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)',
+    bg: 'linear-gradient(135deg, #cffafe 0%, #a5f3fc 100%)',
     detail: '柳州拥有超过200种特色美食和小吃，以螺蛳粉为首的美食集群享誉全国。从街头巷尾的老字号粉店到五星级酒店的螺蛳宴，以酸笋、腐竹、花生为核心的螺蛳粉文化已成为柳州最亮眼的城市名片。此外，酸嘢、融安滤粉、三江油茶等非遗美食共同构成了柳州丰富多样的饮食文化版图。',
-    gradient: 'linear-gradient(135deg, #ea580c, #f97316)',
+    gradient: 'linear-gradient(135deg, #075985, #0284c7)',
     tag: '美食数据',
     rating: 0,
   },
@@ -28,9 +28,9 @@ const stats = [
     value: 5, suffix: '连冠',
     label: '柳江水质', sub: '全国地表水排名第一',
     icon: 'water',
-    bg: 'linear-gradient(135deg, #cffafe 0%, #a5f3fc 100%)',
+    bg: 'linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%)',
     detail: '柳州自2020年起连续5年获得全国地表水环境质量排名第一。百里柳江水质清澈，常年保持在Ⅱ类以上标准，是柳州这座工业城市绿色转型的最佳证明。柳江流域水环境质量持续领跑全国，成为"工业城市中山水最美，山水城市中工业最强"的典范。',
-    gradient: 'linear-gradient(135deg, #0891b2, #22d3ee)',
+    gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)',
     tag: '环保数据',
     rating: 0,
   },
@@ -38,9 +38,9 @@ const stats = [
     value: 15.8, suffix: '万人次',
     label: '假日客流峰值', sub: '单日最高接待游客',
     icon: 'people',
-    bg: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)',
+    bg: 'linear-gradient(135deg, #ecfeff 0%, #cffafe 100%)',
     detail: '2025年"五一"假期期间，柳州大龙潭公园单日最高接待游客量突破15.8万人次，创下节假日客流新纪录。柳州春节假期累计接待游客超过603万人次，旅游总消费突破43亿元。每逢节假日，百里柳江夜游、窑埠古镇、螺蛳粉美食街成为全国游客争相打卡的热门目的地。',
-    gradient: 'linear-gradient(135deg, #7c3aed, #a78bfa)',
+    gradient: 'linear-gradient(135deg, #155e75, #0891b2)',
     tag: '旅游数据',
     rating: 0,
   },
@@ -126,7 +126,7 @@ function openModal(item) { currentItem.value = item; modalVisible.value = true }
 
 <style scoped>
 .stats-section {
-  background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 50%, #ffffff 100%);
   padding: 56px 0;
 }
 

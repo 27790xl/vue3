@@ -170,7 +170,7 @@ function close() {
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
 }
 
 /* ===== 正文 ===== */

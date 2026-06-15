@@ -15,7 +15,7 @@ const experiences = [
     detail: '百里柳江是柳州的城市灵魂，核心江段全长8.7公里，拥有亚洲最大江面升降浮式音乐喷泉和世界最大人工瀑布群——蟠龙山瀑布群。乘坐游船从东堤码头出发，穿越12座跨江大桥，途经文庙、窑埠古镇、江滨公园等经典地标。夜色中，两岸霓虹在江面碎成星河，水上公交仅需3元船票便能领略这幅流动画卷。',
     rating: 4.8,
     link: 'https://surl.amap.com/bCpIXdQ1AaF2',
-    gradient: 'linear-gradient(135deg, #1e1b4b, #312e81)',
+    gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)',
   },
   {
     image: expMuseum,
@@ -25,7 +25,7 @@ const experiences = [
     detail: '柳州博物馆是国家二级博物馆，馆藏文物6万余件，全面展示了柳州从远古白莲洞石器时代到现代工业重镇的辉煌历程。馆内设"柳州历史文化""柳州少数民族""柳州工业"等多个常设展馆，其中古生物化石和青铜器展品尤为珍贵。近年来，博物馆还定期举办油纸伞非遗展览，五彩斑斓的手绘油纸伞悬于厅中，成为热门打卡点。',
     rating: 4.6,
     link: 'https://surl.amap.com/bDE35wq1eBw',
-    gradient: 'linear-gradient(135deg, #3b0764, #581c87)',
+    gradient: 'linear-gradient(135deg, #075985, #0284c7)',
   },
   {
     image: expLongtan,
@@ -35,7 +35,7 @@ const experiences = [
     detail: '龙潭公园是柳州城市中的喀斯特天然山水园林，园区以龙潭为中心，四周奇峰耸立，碧水如镜，倒映着形态各异的石灰岩山峰。公园免费开放，是市民和游客最喜爱的自然休闲胜地。园内植被茂密，古树参天，沿湖栈道是散步和摄影的绝佳路线，尤其雨后初晴时，山峰云雾缭绕，如梦似幻。',
     rating: 4.9,
     link: 'https://surl.amap.com/rhULMC1l0aQ',
-    gradient: 'linear-gradient(135deg, #052e16, #166534)',
+    gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)',
   },
   {
     image: expLuosifen,
@@ -44,7 +44,7 @@ const experiences = [
     desc: '嗦一碗正宗柳州螺蛳粉，酸辣鲜爽回味无穷',
     detail: '螺蛳粉是柳州第一美食名片，以螺蛳熬制的浓郁汤头为灵魂，配以酸笋、腐竹、花生、木耳等丰富配料，口感酸辣鲜爽兼具。柳州大街小巷遍布粉店，从百年老字号到网红新店各有千秋。2021年，柳州螺蛳粉制作技艺被列入国家级非物质文化遗产名录，一碗粉承载着柳州人的味觉记忆。推荐搭配冰镇豆奶，解辣又过瘾。',
     rating: 4.7,
-    gradient: 'linear-gradient(135deg, #451a03, #92400e)',
+    gradient: 'linear-gradient(135deg, #155e75, #0891b2)',
   },
 ]
 
@@ -125,7 +125,7 @@ function openModal(item, event) {
   font-size: 11px;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
 }
 
 .card-content {
@@ -152,7 +152,7 @@ function openModal(item, event) {
   align-items: center;
 }
 .stars {
-  color: #fbbf24;
+  color: #f59e0b;
   font-size: 13px;
   font-weight: 700;
 }

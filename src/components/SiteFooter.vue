@@ -54,10 +54,10 @@
 
 <style scoped>
 .footer {
-  background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
   color: #475569;
   padding: 40px 0 0;
-  border-top: 1px solid #cbd5e1;
+  border-top: 1px solid #bae6fd;
 }
 
 .footer-inner {
@@ -86,7 +86,7 @@
 .brand-text {
   font-size: 22px;
   font-weight: 700;
-  color: #1e293b;
+  color: #0c4a6e;
   letter-spacing: 4px;
   margin-bottom: 12px;
 }
@@ -94,14 +94,14 @@
 .brand-desc {
   font-size: 13px;
   line-height: 1.7;
-  color: #64748b;
+  color: #475569;
 }
 
 /* 标题 */
 .footer-title {
   font-size: 14px;
   font-weight: 600;
-  color: #1e293b;
+  color: #0c4a6e;
   margin-bottom: 14px;
   letter-spacing: 1px;
 }
@@ -129,8 +129,8 @@
   height: 38px;
   border-radius: 10px;
   background: #fff;
-  border: 1px solid #cbd5e1;
-  color: #64748b;
+  border: 1px solid #bae6fd;
+  color: #475569;
   text-decoration: none;
   transition: all 0.2s;
 }
@@ -148,18 +148,18 @@
   align-items: center;
   gap: 12px;
   padding: 18px 0;
-  border-top: 1px solid #cbd5e1;
+  border-top: 1px solid #bae6fd;
 }
 
 @media (min-width: 640px) {
   .footer-bottom { flex-direction: row; justify-content: space-between; }
 }
 
-.copyright { font-size: 12px; color: #94a3b8; }
+.copyright { font-size: 12px; color: #64748b; }
 .legal-links { display: flex; gap: 20px; }
 .legal-links a {
   font-size: 12px;
-  color: #94a3b8;
+  color: #64748b;
   text-decoration: none;
   transition: color 0.2s;
 }

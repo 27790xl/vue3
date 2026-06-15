@@ -37,14 +37,16 @@ function goFood() { router.push('/food') }
 </template>
 
 <style scoped>
+/* ===== 美食名片(浅蓝统一) ===== */
 .food-card {
   display: grid;
   grid-template-columns: 1fr;
-  background: rgba(255, 247, 237, 0.5);
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #ecfeff 100%);
   backdrop-filter: blur(8px);
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.06);
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.08);
+  border: 1px solid rgba(186, 230, 253, 0.6);
 }
 
 @media (min-width: 768px) {
@@ -84,26 +86,26 @@ function goFood() { router.push('/food') }
   border-radius: 20px;
   font-size: 11px;
   font-weight: 600;
-  color: #9a3412;
-  background: rgba(234, 88, 12, 0.12);
+  color: #075985;
+  background: rgba(14, 165, 233, 0.12);
   margin-bottom: 10px;
 }
 
 .food-title {
   font-size: 20px;
   font-weight: 800;
-  color: #1e293b;
+  color: #0c4a6e;
   line-height: 1.3;
   margin-bottom: 10px;
 }
 @media (min-width: 768px) {
   .food-title { font-size: 24px; }
 }
-.food-title .accent { color: #ea580c; }
+.food-title .accent { color: #0284c7; }
 
 .food-desc {
   font-size: 13px;
-  color: #64748b;
+  color: #475569;
   line-height: 1.7;
   margin-bottom: 14px;
   display: -webkit-box;
@@ -122,7 +124,7 @@ function goFood() { router.push('/food') }
   position: relative;
   padding: 4px 0 4px 20px;
   font-size: 13px;
-  color: #475569;
+  color: #334155;
   font-weight: 500;
 }
 .food-features li::before {
@@ -133,23 +135,23 @@ function goFood() { router.push('/food') }
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #ea580c;
+  background: #0ea5e9;
 }
 
 .food-cta {
   padding: 10px 24px;
   border-radius: 10px;
   border: none;
-  background: linear-gradient(135deg, #ea580c, #f97316);
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
   color: #fff;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
-  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.25);
+  box-shadow: 0 3px 10px rgba(14, 165, 233, 0.3);
 }
 .food-cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 14px rgba(234, 88, 12, 0.35);
+  box-shadow: 0 5px 14px rgba(14, 165, 233, 0.4);
 }
 </style>

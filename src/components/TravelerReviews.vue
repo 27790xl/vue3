@@ -4,31 +4,31 @@ const reviews = [
     quote: '啊啊啊啊我今天就住这个湖心里面，这个视角也太美了',
     name: 'Joyride阿浩',
     initial: 'J',
-    color: '#6366f1',
-    bg: 'linear-gradient(135deg, #eef2ff, #e0e7ff)',
-    border: '#a5b4fc',
+    color: '#0284c7',
+    bg: 'linear-gradient(135deg, #e0f2fe, #bae6fd)',
+    border: '#7dd3fc',
   },
   {
     quote: '人生就是一场出现又离开的告别',
     name: '云边有个小卖部',
     initial: '云',
-    color: '#ec4899',
-    bg: 'linear-gradient(135deg, #fce7f3, #fbcfe8)',
-    border: '#f9a8d4',
+    color: '#0891b2',
+    bg: 'linear-gradient(135deg, #cffafe, #a5f3fc)',
+    border: '#67e8f9',
   },
   {
     quote: '柳州的自然景观实在太完美了，就像一个聚宝盆',
     name: '语文王老撕',
     initial: '语',
-    color: '#f59e0b',
-    bg: 'linear-gradient(135deg, #fffbeb, #fef3c7)',
-    border: '#fcd34d',
+    color: '#075985',
+    bg: 'linear-gradient(135deg, #e0f7fa, #b2ebf2)',
+    border: '#22d3ee',
   },
   {
     quote: '三线城市有这么美的夜景很厉害了',
     name: '宸镜拾光',
     initial: '宸',
-    color: '#0891b2',
+    color: '#0e7490',
     bg: 'linear-gradient(135deg, #ecfeff, #cffafe)',
     border: '#67e8f9',
   },
@@ -36,17 +36,17 @@ const reviews = [
     quote: '昨天刚从柳州回来，蛋散好好吃，可惜我就买了一个',
     name: '小月音迹',
     initial: '小',
-    color: '#dc2626',
-    bg: 'linear-gradient(135deg, #fef2f2, #fee2e2)',
-    border: '#fca5a5',
+    color: '#0c4a6e',
+    bg: 'linear-gradient(135deg, #e0f2fe, #e0f7fa)',
+    border: '#7dd3fc',
   },
   {
     quote: '可惜今天去了龙潭公园，没得去看',
     name: '魚',
     initial: '魚',
-    color: '#16a34a',
-    bg: 'linear-gradient(135deg, #f0fdf4, #dcfce7)',
-    border: '#86efac',
+    color: '#06b6d4',
+    bg: 'linear-gradient(135deg, #cffafe, #ecfeff)',
+    border: '#67e8f9',
   },
 ]
 </script>
@@ -124,7 +124,7 @@ const reviews = [
 
 .quote-icon {
   margin-bottom: 10px;
-  color: #6366f1;
+  color: #0ea5e9;
 }
 
 .review-text {

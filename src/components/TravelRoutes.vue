@@ -7,7 +7,7 @@ const routes = [
     title: '柳江一日游',
     desc: '经典路线，一日看尽柳州精华',
     tag: '推荐路线',
-    gradient: 'linear-gradient(135deg, #6366f1, #a5b4fc)',
+    gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)',
     steps: [
       { time: '08:00', text: '马鞍山公园登顶观日出' },
       { time: '10:00', text: '柳州博物馆探索历史' },
@@ -20,7 +20,7 @@ const routes = [
     title: '龙城两日深度游',
     desc: '沉浸式体验，吃喝玩乐全覆盖',
     tag: '推荐路线',
-    gradient: 'linear-gradient(135deg, #f59e0b, #fcd34d)',
+    gradient: 'linear-gradient(135deg, #075985, #0284c7)',
     steps: [
       { time: 'D1 8:00', text: '马鞍山公园 + 柳侯公园' },
       { time: 'D1 12:00', text: '青云市场地道小吃巡礼' },
@@ -33,7 +33,7 @@ const routes = [
     title: '美食文化之旅',
     desc: '嗦粉、逛馆、探非遗',
     tag: '专题路线',
-    gradient: 'linear-gradient(135deg, #dc2626, #fca5a5)',
+    gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)',
     steps: [
       { time: '09:30', text: '青云市场早餐小吃巡礼' },
       { time: '11:00', text: '柳州博物馆 + 油纸伞展' },
@@ -46,7 +46,7 @@ const routes = [
     title: '自然奇观一日',
     desc: '山水之间，感受自然鬼斧神工',
     tag: '专题路线',
-    gradient: 'linear-gradient(135deg, #059669, #6ee7b7)',
+    gradient: 'linear-gradient(135deg, #155e75, #0891b2)',
     steps: [
       { time: '08:30', text: '龙潭公园晨间漫步' },
       { time: '10:30', text: '马鞍山公园俯瞰柳州全景' },
@@ -132,7 +132,7 @@ function openRoute(r) {
   font-size: 11px;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
 }
 
 .route-content {
@@ -157,6 +157,6 @@ function openRoute(r) {
 .route-steps-count {
   font-size: 12px;
   font-weight: 600;
-  color: #fbbf24;
+  color: #67e8f9;
 }
 </style>
