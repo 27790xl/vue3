@@ -92,6 +92,8 @@ onMounted(() => {
         <p class="text-gray-400">输入关键词开始探索柳州</p>
       </div>
     </div>
+
+    <el-backtop :right="24" :bottom="40" />
   </div>
 </template>
 

@@ -109,7 +109,7 @@ function openDetail(food) {
     </section>
 
     <!-- ===== 美食分类区 ===== -->
-    <section class="max-w-7xl mx-auto px-5 md:px-8 py-12">
+    <section id="food-main" class="max-w-7xl mx-auto px-5 md:px-8 py-12">
       <div class="text-center mb-10">
         <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-3">四大美食分类</h2>
         <p class="text-slate-500">从街头小吃到名店招牌，全方位品味柳州味道</p>
@@ -206,17 +206,18 @@ function openDetail(food) {
     <section class="max-w-7xl mx-auto px-5 md:px-8 py-12 mb-8">
       <div
         class="rounded-2xl p-10 md:p-16 text-center"
-        style="background: linear-gradient(135deg, #9a3412 0%, #ea580c 50%, #f59e0b 100%);"
+        style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0ea5e9 100%);"
       >
         <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">
           准备好你的味蕾了吗？柳州美食等着你
         </h2>
-        <p class="text-orange-100 mb-8 max-w-lg mx-auto">
+        <p class="text-sky-100 mb-8 max-w-lg mx-auto">
           一碗粉一座城，从舌尖开始，读懂这座山水之城
         </p>
         <button
-          class="inline-flex items-center gap-2 px-10 py-4 rounded-full text-lg font-bold text-orange-700 shadow-lg transition-all duration-300 hover:scale-105 active:scale-98"
+          class="inline-flex items-center gap-2 px-10 py-4 rounded-full text-lg font-bold text-sky-700 shadow-lg transition-all duration-300 hover:scale-105 active:scale-98"
           style="background: linear-gradient(135deg, #fef3c7, #fde68a);"
+          @click="document.getElementById('food-main').scrollIntoView({ behavior: 'smooth' })"
         >
           开始你的美食之旅
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">

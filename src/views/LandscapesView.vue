@@ -108,14 +108,14 @@ function handleSearch() {
   font-size: 15px;
   font-weight: 600;
   color: #fff;
-  background: #22c55e;
+  background: #0ea5e9;
   border: none;
   border-radius: 40px;
   cursor: pointer;
   transition: all 0.25s ease;
 }
 .search-btn:hover {
-  background: #16a34a;
+  background: #0284c7;
   transform: scale(1.05);
 }
 .search-btn:active {

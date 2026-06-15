@@ -161,7 +161,7 @@ const schedule = [
     </section>
 
     <!-- ===== 柳江景点卡片 ===== -->
-    <section class="max-w-7xl mx-auto px-5 md:px-8 py-12">
+    <section id="spots" class="max-w-7xl mx-auto px-5 md:px-8 py-12">
       <div class="text-center mb-10">
         <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-3">柳江沿线必游景点</h2>
         <p class="text-slate-500">六处精华，饱览百里柳江的山水人文之美</p>
@@ -263,6 +263,7 @@ const schedule = [
         <button
           class="inline-flex items-center gap-2 px-10 py-4 rounded-full text-lg font-bold text-white shadow-lg transition-all duration-300 hover:scale-105 active:scale-98"
           style="background: linear-gradient(135deg, #f59e0b, #fb923c);"
+          @click="document.getElementById('spots').scrollIntoView({ behavior: 'smooth' })"
         >
           开始你的柳江之旅
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
