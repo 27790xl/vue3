@@ -42,6 +42,9 @@ function handleSearch() {
       </div>
     </div>
 
+    <!-- 美食推荐 -->
+    <FoodFeatured />
+
     <!-- 热门体验 -->
     <ExperienceCards />
 
@@ -50,9 +53,6 @@ function handleSearch() {
 
     <!-- 精选路线 -->
     <TravelRoutes />
-
-    <!-- 美食推荐 -->
-    <FoodFeatured />
 
     <!-- 数据统计 -->
     <DataStats />

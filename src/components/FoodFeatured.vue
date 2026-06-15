@@ -3,7 +3,7 @@ import expLuosifen from '@/assets/images/exp-luosifen.jpg'
 </script>
 
 <template>
-  <section class="max-w-7xl mx-auto px-5 md:px-8 py-12">
+  <section class="max-w-7xl mx-auto px-5 md:px-8 py-6">
     <div class="food-card">
       <!-- 左图 -->
       <div class="food-image">
@@ -17,7 +17,7 @@ import expLuosifen from '@/assets/images/exp-luosifen.jpg'
           品尝传奇的 <span class="accent">螺蛳粉</span>
         </h2>
         <p class="food-desc">
-          爱它或恨它，来到柳州都不能错过这道灵魂美食。一碗鲜辣酸爽的螺蛳汤底，承载着柳州人世代的味觉记忆，已俘获全国乃至世界的味蕾。
+          爱它或恨它，来到柳州都不能错过这道灵魂美食。一碗鲜辣酸爽的螺蛳汤底，承载着柳州人世代的味觉记忆。
         </p>
 
         <ul class="food-features">
@@ -36,19 +36,17 @@ import expLuosifen from '@/assets/images/exp-luosifen.jpg'
 .food-card {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0;
   background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
-  border-radius: 24px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(234, 88, 12, 0.08);
+  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.06);
 }
 
 @media (min-width: 768px) {
-  .food-card { grid-template-columns: 1.2fr 1fr; }
+  .food-card { grid-template-columns: 1fr 1.3fr; max-height: 360px; }
 }
 
 .food-image {
-  position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
 }
@@ -57,55 +55,65 @@ import expLuosifen from '@/assets/images/exp-luosifen.jpg'
   height: 100%;
   object-fit: cover;
 }
+@media (min-width: 768px) {
+  .food-image { aspect-ratio: auto; height: 100%; }
+}
 
 .food-content {
-  padding: 32px 28px;
+  padding: 24px 22px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
 @media (min-width: 768px) {
-  .food-content { padding: 48px 40px; }
+  .food-content { padding: 32px 36px; }
 }
 
 .food-tag {
   display: inline-block;
   align-self: flex-start;
-  padding: 4px 14px;
+  padding: 3px 12px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   color: #9a3412;
   background: rgba(234, 88, 12, 0.12);
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .food-title {
-  font-size: 26px;
+  font-size: 20px;
   font-weight: 800;
   color: #1e293b;
   line-height: 1.3;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
+}
+@media (min-width: 768px) {
+  .food-title { font-size: 24px; }
 }
 .food-title .accent { color: #ea580c; }
 
 .food-desc {
-  font-size: 14px;
+  font-size: 13px;
   color: #64748b;
-  line-height: 1.85;
-  margin-bottom: 18px;
+  line-height: 1.7;
+  margin-bottom: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .food-features {
   list-style: none;
   padding: 0;
-  margin: 0 0 24px;
+  margin: 0 0 16px;
 }
 .food-features li {
   position: relative;
-  padding: 6px 0 6px 22px;
-  font-size: 14px;
+  padding: 4px 0 4px 20px;
+  font-size: 13px;
   color: #475569;
   font-weight: 500;
 }
@@ -113,28 +121,28 @@ import expLuosifen from '@/assets/images/exp-luosifen.jpg'
   content: '';
   position: absolute;
   left: 4px;
-  top: 13px;
-  width: 8px;
-  height: 8px;
+  top: 12px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: #ea580c;
 }
 
 .food-cta {
   align-self: flex-start;
-  padding: 12px 32px;
-  border-radius: 12px;
+  padding: 10px 24px;
+  border-radius: 10px;
   border: none;
   background: linear-gradient(135deg, #ea580c, #f97316);
   color: #fff;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.25);
 }
 .food-cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
+  box-shadow: 0 5px 14px rgba(234, 88, 12, 0.35);
 }
 </style>
