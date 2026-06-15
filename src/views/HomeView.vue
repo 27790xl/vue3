@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 
 const router = useRouter()
 
-/* ===== 4 大主题入口 ===== */
+/* ===== 4 大主题入口(浅蓝统一) ===== */
 const themes = [
   {
     title: '柳江画卷',
@@ -16,65 +16,65 @@ const themes = [
   {
     title: '美食天堂',
     desc: '螺蛳粉 · 酸嘢 · 油茶',
-    gradient: 'linear-gradient(135deg, #ea580c 0%, #f59e0b 50%, #fbbf24 100%)',
+    gradient: 'linear-gradient(135deg, #075985 0%, #0284c7 50%, #38bdf8 100%)',
     route: '/food',
     icon: 'food',
   },
   {
     title: '文化柳州',
     desc: '多民族 · 千年非遗',
-    gradient: 'linear-gradient(135deg, #4c1d95 0%, #7c3aed 50%, #a855f7 100%)',
+    gradient: 'linear-gradient(135deg, #155e75 0%, #0891b2 50%, #67e8f9 100%)',
     route: '/culture',
     icon: 'culture',
   },
   {
     title: '魅力城市',
     desc: '山水工业城 · 宜居之都',
-    gradient: 'linear-gradient(135deg, #db2777 0%, #f472b6 50%, #fbcfe8 100%)',
+    gradient: 'linear-gradient(135deg, #164e63 0%, #06b6d4 50%, #a5f3fc 100%)',
     route: '/city',
     icon: 'city',
   },
 ]
 
-/* ===== 精选推荐(横向滚动) ===== */
+/* ===== 精选推荐(浅蓝深浅渐变) ===== */
 const recommendations = [
   {
-    gradient: 'linear-gradient(135deg, #db2777, #f472b6)',
+    gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)',
     tag: '3-4月限定',
     title: '紫荆花季',
     desc: '28万株紫荆齐放，全城粉色花海',
     route: '/city',
   },
   {
-    gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)',
+    gradient: 'linear-gradient(135deg, #075985, #0284c7)',
     tag: '夜景必玩',
     title: '柳江夜游',
     desc: '七彩瀑布群,夜游百里柳江',
     route: '/liujiang',
   },
   {
-    gradient: 'linear-gradient(135deg, #ea580c, #f59e0b)',
+    gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)',
     tag: '舌尖柳州',
     title: '一碗螺蛳粉',
     desc: '2021年第五批国家级非遗',
     route: '/food',
   },
   {
-    gradient: 'linear-gradient(135deg, #4c1d95, #a855f7)',
+    gradient: 'linear-gradient(135deg, #155e75, #0891b2)',
     tag: '世界级非遗',
     title: '侗族大歌',
     desc: '2009年列入UNESCO代表作',
     route: '/culture',
   },
   {
-    gradient: 'linear-gradient(135deg, #059669, #34d399)',
+    gradient: 'linear-gradient(135deg, #164e63, #22d3ee)',
     tag: '天然氧吧',
     title: '龙潭公园',
     desc: '544公顷喀斯特园林',
     route: '/liujiang',
   },
   {
-    gradient: 'linear-gradient(135deg, #b45309, #f97316)',
+    gradient: 'linear-gradient(135deg, #083344, #38bdf8)',
     tag: '古镇探秘',
     title: '窑埠古镇',
     desc: '西汉起源的岭南商埠',
@@ -82,25 +82,25 @@ const recommendations = [
   },
 ]
 
-/* ===== 速览数据 ===== */
+/* ===== 速览数据(全部用浅蓝系) ===== */
 const highlights = [
-  { num: '3096.91', unit: '亿元', label: '2025 年 GDP', color: '#0891b2' },
-  { num: '28', unit: '万株', label: '紫荆花', color: '#db2777' },
-  { num: '8.7', unit: '公里', label: '核心柳江段', color: '#0ea5e9' },
-  { num: '544', unit: '公顷', label: '龙潭公园', color: '#059669' },
+  { num: '3096.91', unit: '亿元', label: '2025 年 GDP', color: '#0e7490' },
+  { num: '28', unit: '万株', label: '紫荆花', color: '#0ea5e9' },
+  { num: '8.7', unit: '公里', label: '核心柳江段', color: '#06b6d4' },
+  { num: '544', unit: '公顷', label: '龙潭公园', color: '#0891b2' },
 ]
 
-/* ===== 相册墙 ===== */
+/* ===== 相册墙(9 宫格统一浅蓝) ===== */
 const gallery = [
-  { gradient: 'linear-gradient(135deg, #db2777, #fbcfe8)', label: '紫荆花海' },
-  { gradient: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)', label: '柳江夜色' },
-  { gradient: 'linear-gradient(135deg, #ea580c, #fbbf24)', label: '螺蛳飘香' },
-  { gradient: 'linear-gradient(135deg, #4c1d95, #c084fc)', label: '鼓楼侗寨' },
-  { gradient: 'linear-gradient(135deg, #059669, #86efac)', label: '龙潭叠翠' },
-  { gradient: 'linear-gradient(135deg, #b45309, #fb923c)', label: '窑埠古风' },
-  { gradient: 'linear-gradient(135deg, #be123c, #fb7185)', label: '工业记忆' },
-  { gradient: 'linear-gradient(135deg, #1e3a5f, #818cf8)', label: '文庙春秋' },
-  { gradient: 'linear-gradient(135deg, #4338ca, #a78bfa)', label: '芦笙苗舞' },
+  { gradient: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)', label: '紫荆花海' },
+  { gradient: 'linear-gradient(135deg, #075985, #38bdf8)', label: '柳江夜色' },
+  { gradient: 'linear-gradient(135deg, #0e7490, #67e8f9)', label: '螺蛳飘香' },
+  { gradient: 'linear-gradient(135deg, #155e75, #a5f3fc)', label: '鼓楼侗寨' },
+  { gradient: 'linear-gradient(135deg, #164e63, #22d3ee)', label: '龙潭叠翠' },
+  { gradient: 'linear-gradient(135deg, #0369a1, #bae6fd)', label: '窑埠古风' },
+  { gradient: 'linear-gradient(135deg, #0891b2, #cffafe)', label: '工业记忆' },
+  { gradient: 'linear-gradient(135deg, #0284c7, #e0f2fe)', label: '文庙春秋' },
+  { gradient: 'linear-gradient(135deg, #06b6d4, #e0f7fa)', label: '芦笙苗舞' },
 ]
 
 /* ===== 滚动出现动画 ===== */
@@ -138,7 +138,7 @@ function goTheme(route) {
       class="relative h-[calc(100vh-56px)] md:h-[calc(100vh-64px)]
              flex flex-col items-center justify-center text-center
              px-5 md:px-6 overflow-hidden"
-      style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 30%, #0891b2 60%, #059669 100%);"
+      style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 30%, #0891b2 60%, #06b6d4 100%);"
     >
       <!-- 装饰圆 -->
       <div class="absolute top-[-100px] right-[-80px] w-96 h-96 rounded-full bg-white/8" />
