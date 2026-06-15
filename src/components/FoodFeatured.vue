@@ -36,14 +36,15 @@ import expLuosifen from '@/assets/images/exp-luosifen.jpg'
 .food-card {
   display: grid;
   grid-template-columns: 1fr;
-  background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  background: rgba(255, 247, 237, 0.5);
+  backdrop-filter: blur(8px);
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 4px 16px rgba(234, 88, 12, 0.06);
 }
 
 @media (min-width: 768px) {
-  .food-card { grid-template-columns: 1fr 1.3fr; max-height: 360px; }
+  .food-card { grid-template-columns: 380px 1fr; min-height: 320px; }
 }
 
 .food-image {
@@ -54,6 +55,7 @@ import expLuosifen from '@/assets/images/exp-luosifen.jpg'
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
 }
 @media (min-width: 768px) {
   .food-image { aspect-ratio: auto; height: 100%; }
@@ -63,7 +65,9 @@ import expLuosifen from '@/assets/images/exp-luosifen.jpg'
   padding: 24px 22px;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
+  min-width: 0;
 }
 
 @media (min-width: 768px) {
@@ -72,7 +76,6 @@ import expLuosifen from '@/assets/images/exp-luosifen.jpg'
 
 .food-tag {
   display: inline-block;
-  align-self: flex-start;
   padding: 3px 12px;
   border-radius: 20px;
   font-size: 11px;
@@ -103,6 +106,7 @@ import expLuosifen from '@/assets/images/exp-luosifen.jpg'
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  max-width: 100%;
 }
 
 .food-features {
@@ -129,7 +133,6 @@ import expLuosifen from '@/assets/images/exp-luosifen.jpg'
 }
 
 .food-cta {
-  align-self: flex-start;
   padding: 10px 24px;
   border-radius: 10px;
   border: none;
