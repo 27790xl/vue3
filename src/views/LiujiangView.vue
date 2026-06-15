@@ -22,7 +22,7 @@ const spots = [
     rating: 4.9,
   },
   {
-    gradient: 'linear-gradient(135deg, #7c2d12, #b45309)',
+    gradient: 'linear-gradient(135deg, #083344, #0891b2)',
     title: '柳州文庙',
     desc: '始建于唐贞观年间，祭祀孔子的圣殿',
     detail: '始建于唐贞观年间，背靠蟠龙山，面临柳江，是祭祀万世师表孔子的神圣殿堂。红墙黄瓦、飞檐斗拱，尽显中国古典建筑之美。每年春秋两季的祭孔大典庄严肃穆，吸引了无数文化爱好者前来观礼。',
@@ -30,7 +30,7 @@ const spots = [
     rating: 4.7,
   },
   {
-    gradient: 'linear-gradient(135deg, #92400e, #d97706)',
+    gradient: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)',
     title: '窑埠古镇',
     desc: '西汉起源的古老商埠，岭南建筑风格',
     detail: '起源于西汉时期，曾是柳江沿岸繁华的商埠码头。青石板路、骑楼建筑、岭南风格的马头墙，处处透着历史的沧桑。如今古镇焕发新生，酒吧、茶馆、手作店铺林立，成为年轻人最爱的夜游打卡地。',
@@ -46,7 +46,7 @@ const spots = [
     rating: 4.6,
   },
   {
-    gradient: 'linear-gradient(135deg, #4c1d95, #a855f7)',
+    gradient: 'linear-gradient(135deg, #075985, #0284c7)',
     title: '白沙大桥',
     desc: '现代钢桁架桥，夜晚灯光秀绚丽夺目',
     detail: '现代钢桁架结构的过江通道，简洁有力却又不失优雅。入夜后，桥体上演精彩的灯光秀，色彩变幻如同流动的彩虹，与江面倒影交相辉映，成为柳江夜景的又一亮点，令人流连忘返。',
@@ -54,7 +54,7 @@ const spots = [
     rating: 4.5,
   },
   {
-    gradient: 'linear-gradient(135deg, #064e3b, #10b981)',
+    gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)',
     title: '柳江水上公交',
     desc: '3元船票体验"平民邮轮"，水上视角看柳州',
     detail: '只需3元船票就能体验"平民邮轮"的独特乐趣。从水上视角饱览柳江两岸风光，蟠龙山、文庙、古镇、大桥尽收眼底。微风拂面，江水波光粼粼，是感受柳州城市魅力最惬意的方式。',
@@ -62,7 +62,7 @@ const spots = [
     rating: 4.9,
   },
   {
-    gradient: 'linear-gradient(135deg, #be123c, #f43f5e)',
+    gradient: 'linear-gradient(135deg, #155e75, #22d3ee)',
     title: '凤凰岭大桥',
     desc: '侗族鼓楼造型，紫荆花季最美的桥',
     detail: '凤凰岭大桥是柳州最年轻也最具民族特色的大桥，主塔采用侗族鼓楼造型，五个桥塔高低错落，寓意"五谷丰登"。每年3-4月紫荆花季，大桥两侧粉白花海与鼓楼造型交相辉映，成为柳州最热门的拍照打卡地。夜间桥塔亮起暖黄灯光，倒映江面，宛如侗乡鼓楼在水中的倒影。',
@@ -70,7 +70,7 @@ const spots = [
     rating: 4.7,
   },
   {
-    gradient: 'linear-gradient(135deg, #1e3a5f, #6366f1)',
+    gradient: 'linear-gradient(135deg, #164e63, #38bdf8)',
     title: '广雅大桥',
     desc: '夜景灯光秀，与文慧桥遥相呼应',
     detail: '广雅大桥是连接柳州市中心与柳南片区的关键过江通道，斜拉索结构简洁有力。夜幕降临后，桥体上演多彩灯光秀，色彩随音乐节奏变换，与江面粼粼波光相映成趣。从文慧桥远眺广雅大桥，两座大桥的灯光秀遥相呼应，共同构成柳江夜景的双子地标。',

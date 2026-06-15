@@ -14,25 +14,25 @@ const currentItem = ref({
 
 const ethnicGroups = [
   {
-    gradient: 'linear-gradient(135deg, #92400e, #f59e0b)',
+    gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)',
     title: '壮族文化',
     desc: '广西最大的少数民族，三月三歌圩节，五色糯米饭和壮锦技艺',
     icon: 'zhuang',
   },
   {
-    gradient: 'linear-gradient(135deg, #065f46, #10b981)',
+    gradient: 'linear-gradient(135deg, #075985, #0284c7)',
     title: '苗族风情',
     desc: '融水苗族自治县，芦笙舞、苗年节、百鸟衣银饰工艺',
     icon: 'miao',
   },
   {
-    gradient: 'linear-gradient(135deg, #1e3a5f, #3b82f6)',
+    gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)',
     title: '侗族建筑',
     desc: '三江侗族自治县，程阳风雨桥和鼓楼是世界建筑瑰宝',
     icon: 'dong',
   },
   {
-    gradient: 'linear-gradient(135deg, #991b1b, #ef4444)',
+    gradient: 'linear-gradient(135deg, #155e75, #0891b2)',
     title: '瑶族传统',
     desc: '盘王节、长鼓舞，服饰刺绣色彩斑斓',
     icon: 'yao',
@@ -41,7 +41,7 @@ const ethnicGroups = [
 
 const heritageItems = [
   {
-    gradient: 'linear-gradient(135deg, #9a3412, #ea580c)',
+    gradient: 'linear-gradient(135deg, #164e63, #22d3ee)',
     title: '柳州螺蛳粉制作技艺',
     desc: '国家级非物质文化遗产，螺蛳熬汤与酸笋发酵的核心工艺',
     detail: '柳州螺蛳粉制作技艺于2021年入选第五批国家级非物质文化遗产代表性项目名录。其核心工艺在于螺蛳熬汤和酸笋发酵：精选鲜活螺蛳配以猪骨、八角、桂皮等多种香料，文火慢熬数小时，汤色红亮鲜香浓郁；酸笋则采用柳州当地大头甜笋，经传统工艺自然发酵，酸爽脆嫩。米粉选用优质大米制作，Q弹爽滑，配以腐竹、花生、木耳、黄花菜等多种配料，一碗粉品尽柳州烟火。螺蛳粉不仅是美食，更是柳州人世代相传的技艺与味觉记忆，承载着这座城市的文化基因。',
@@ -49,7 +49,7 @@ const heritageItems = [
     rating: 5.0,
   },
   {
-    gradient: 'linear-gradient(135deg, #1e3a5f, #8b5cf6)',
+    gradient: 'linear-gradient(135deg, #083344, #67e8f9)',
     title: '侗族大歌',
     desc: '世界级非物质文化遗产，无指挥无伴奏的多声部合唱',
     detail: '侗族大歌是侗族民间合唱的杰出代表，2009年被列入联合国教科文组织人类非物质文化遗产代表作名录。侗族大歌以多声部、无指挥、无伴奏为特点，声部之间和谐交织，宛如天籁。演唱时通常由一群人分成高低声部，低声部持续吟唱，高声部自由发挥，形成复调效果。歌词内容涉及历史传说、礼仪教化、男女爱情和自然风光，是侗族人民千百年来传承下来的文化瑰宝。在柳州三江侗族自治县，每逢节庆和重要日子，侗家人便相聚鼓楼之下，唱起悠扬的大歌，传承着民族的精神与智慧。',
@@ -57,7 +57,7 @@ const heritageItems = [
     rating: 5.0,
   },
   {
-    gradient: 'linear-gradient(135deg, #4c1d95, #c084fc)',
+    gradient: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)',
     title: '苗族银饰锻造',
     desc: '苗家银匠纯手工打造，每件银饰都是独一无二的艺术品',
     detail: '苗族银饰锻造技艺源远流长，苗家人视银饰为富贵和吉祥的象征。在柳州融水苗族自治县，银匠们以纯手工方式将银块熔炼、锤打、拉丝、编花、镶嵌，经过数十道工序精心打造出精美的头饰、项圈、手镯和衣饰。苗族银饰造型丰富多样，常见龙凤、蝴蝶、花卉等自然图案，寓意吉祥平安。其中银匠师傅通过熔银、锻打、拉丝、掐丝、炸珠、镶嵌等传统技法，使每件银饰都成为独一无二的艺术品，充分展现了苗族人民的智慧与审美追求。',
@@ -70,22 +70,22 @@ const festivals = [
   {
     name: '三月三歌圩',
     desc: '广西传统歌节，对歌传情、抛绣球、吃五色糯米饭，歌舞盛会',
-    gradient: 'linear-gradient(135deg, #7c3aed, #a855f7)',
+    gradient: 'linear-gradient(135deg, #164e63, #38bdf8)',
   },
   {
     name: '苗年节',
     desc: '苗族新年，芦笙踩堂舞、斗牛比赛，融水苗乡最盛大的节日',
-    gradient: 'linear-gradient(135deg, #059669, #34d399)',
+    gradient: 'linear-gradient(135deg, #083344, #22d3ee)',
   },
   {
     name: '盘王节',
     desc: '瑶族祭祀先祖盘王的传统节日，长鼓舞与盘王大歌庄重多彩',
-    gradient: 'linear-gradient(135deg, #dc2626, #fb923c)',
+    gradient: 'linear-gradient(135deg, #155e75, #0891b2)',
   },
   {
     name: '紫荆花节',
     desc: '每年四月柳州满城紫荆花开，花海如潮，是最美的城市名片',
-    gradient: 'linear-gradient(135deg, #db2777, #f9a8d4)',
+    gradient: 'linear-gradient(135deg, #0e7490, #a5f3fc)',
   },
 ]
 
@@ -100,7 +100,7 @@ function openDetail(item) {
     <!-- ===== 顶部 Banner ===== -->
     <section
       class="relative flex items-center justify-center overflow-hidden"
-      style="background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 25%, #8b5cf6 55%, #6d28d9 85%, #3b0764 100%); min-height: 420px;"
+      style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 25%, #0ea5e9 55%, #0891b2 85%, #083344 100%); min-height: 420px;"
     >
       <!-- 装饰圆 -->
       <div class="absolute top-[-80px] right-[-60px] w-72 h-72 rounded-full bg-white/15" />
@@ -108,20 +108,20 @@ function openDetail(item) {
       <div class="absolute top-1/3 right-1/4 w-20 h-20 rounded-full bg-white/8" />
 
       <!-- 装饰线条 -->
-      <div class="absolute left-0 right-0 bottom-0 h-1 bg-gradient-to-r from-transparent via-purple-300/50 to-transparent" />
+      <div class="absolute left-0 right-0 bottom-0 h-1 bg-gradient-to-r from-transparent via-sky-300/50 to-transparent" />
 
       <div class="relative z-10 text-center px-5">
         <h1 class="text-4xl md:text-5xl font-extrabold text-white tracking-wide mb-4 drop-shadow-lg">
-          文化<span class="text-purple-300">柳州</span>
+          文化<span class="text-sky-300">柳州</span>
         </h1>
-        <p class="text-base md:text-lg text-purple-100 max-w-2xl mx-auto leading-relaxed">
+        <p class="text-base md:text-lg text-sky-100 max-w-2xl mx-auto leading-relaxed">
           多元民族交融，千年历史沉淀
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-2">
-          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-purple-100 backdrop-blur-sm border border-white/10">民族文化</span>
-          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-purple-100 backdrop-blur-sm border border-white/10">非遗传承</span>
-          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-purple-100 backdrop-blur-sm border border-white/10">历史名人</span>
-          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-purple-100 backdrop-blur-sm border border-white/10">民俗节庆</span>
+          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-sky-100 backdrop-blur-sm border border-white/10">民族文化</span>
+          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-sky-100 backdrop-blur-sm border border-white/10">非遗传承</span>
+          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-sky-100 backdrop-blur-sm border border-white/10">历史名人</span>
+          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-sky-100 backdrop-blur-sm border border-white/10">民俗节庆</span>
         </div>
       </div>
     </section>
@@ -202,10 +202,10 @@ function openDetail(item) {
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="historian-card">
-          <div class="historian-grad" style="background: linear-gradient(135deg, #1e293b, #475569);" />
+          <div class="historian-grad" style="background: linear-gradient(135deg, #0c4a6e, #0369a1);" />
           <div class="historian-content">
             <div class="historian-header">
-              <div class="historian-avatar" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">
+              <div class="historian-avatar" style="background: linear-gradient(135deg, #0284c7, #0ea5e9);">
                 <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
                 </svg>
@@ -222,10 +222,10 @@ function openDetail(item) {
         </div>
 
         <div class="historian-card">
-          <div class="historian-grad" style="background: linear-gradient(135deg, #831843, #be185d);" />
+          <div class="historian-grad" style="background: linear-gradient(135deg, #075985, #0891b2);" />
           <div class="historian-content">
             <div class="historian-header">
-              <div class="historian-avatar" style="background: linear-gradient(135deg, #f43f5e, #fb7185);">
+              <div class="historian-avatar" style="background: linear-gradient(135deg, #06b6d4, #22d3ee);">
                 <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 9l10.5-3m0 6.553v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 1 1-.99-3.467l2.31-.66a2.25 2.25 0 0 0 1.632-2.163Zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 0 1-.99-3.467l2.31-.66A2.25 2.25 0 0 0 9 15.553Z" />
                 </svg>
@@ -268,17 +268,17 @@ function openDetail(item) {
     <!-- ===== 底部 CTA ===== -->
     <section class="max-w-7xl mx-auto px-5 md:px-8 py-12 mb-8">
       <div class="rounded-3xl p-10 md:p-16 text-center"
-           style="background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 50%, #a855f7 100%);">
+           style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0ea5e9 100%);">
         <h2 class="text-2xl md:text-4xl font-extrabold text-white mb-4">
           沉浸柳州,体验千年文化
         </h2>
-        <p class="text-purple-100 mb-8 max-w-lg mx-auto text-base md:text-lg">
+        <p class="text-sky-100 mb-8 max-w-lg mx-auto text-base md:text-lg">
           从侗族大歌到螺蛳粉非遗,亲手触摸这座城市的文化脉搏
         </p>
         <div class="flex flex-wrap items-center justify-center gap-4">
           <router-link to="/food"
             class="inline-flex items-center gap-2 px-8 py-3 md:px-10 md:py-4 rounded-full text-base md:text-lg font-bold
-                   text-purple-700 shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95"
+                   text-sky-700 shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95"
             style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
             品味柳州美食
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -414,7 +414,7 @@ function openDetail(item) {
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, #f59e0b, #fb923c);
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
 }
 
 .heritage-content {

@@ -14,19 +14,19 @@ const currentFood = ref({
 
 const categories = [
   {
-    gradient: 'linear-gradient(135deg, #9a3412, #dc2626)',
+    gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)',
     title: '螺蛳粉',
     desc: '酸辣鲜爽的灵魂美食，柳州第一张美食名片，国家级非遗',
     icon: 'luosifen',
   },
   {
-    gradient: 'linear-gradient(135deg, #c2410c, #f59e0b)',
+    gradient: 'linear-gradient(135deg, #075985, #0284c7)',
     title: '特色小吃',
     desc: '酸嘢、滤粉、三江油茶、融安滤粉等舌尖上的柳州',
     icon: 'snack',
   },
   {
-    gradient: 'linear-gradient(135deg, #4c1d95, #a855f7)',
+    gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)',
     title: '名店老字号',
     desc: '聚宝螺蛳粉、秋菊螺蛳粉、西环肥仔，几十年经典传承',
     icon: 'shop',
@@ -41,7 +41,7 @@ const categories = [
 
 const foods = [
   {
-    gradient: 'linear-gradient(135deg, #9a3412, #ea580c)',
+    gradient: 'linear-gradient(135deg, #155e75, #0891b2)',
     title: '柳州螺蛳粉',
     desc: '螺蛳汤底配酸笋腐竹花生，浓香四溢',
     detail: '柳州螺蛳粉是柳州最具代表性的美食，以螺蛳熬制的浓郁汤底为灵魂，搭配酸笋、腐竹、花生、木耳、黄花菜等多种配料。汤色红亮，鲜辣酸爽，米粉Q弹爽滑。2021年，柳州螺蛳粉制作技艺被列入国家级非物质文化遗产名录，成为柳州走向世界的文化名片。一碗螺蛳粉，承载着柳州人世代相传的味觉记忆。',
@@ -49,7 +49,7 @@ const foods = [
     rating: 5.0,
   },
   {
-    gradient: 'linear-gradient(135deg, #78350f, #d97706)',
+    gradient: 'linear-gradient(135deg, #164e63, #22d3ee)',
     title: '融安滤粉',
     desc: '米浆现做细滑柔韧，配肉末酱汁口感极佳',
     detail: '融安滤粉是柳州融安县的特色传统美食，用上等大米磨成米浆，通过特制滤器现做现煮。粉条细滑柔韧有嚼劲，配上秘制肉末酱汁、花生碎和葱花，口感层次丰富。汤汁鲜美浓郁，每一口都是米香与肉香的完美融合。融安滤粉讲究现做现吃，是体验柳州地道风味的绝佳选择。',
@@ -57,7 +57,7 @@ const foods = [
     rating: 4.8,
   },
   {
-    gradient: 'linear-gradient(135deg, #065f46, #10b981)',
+    gradient: 'linear-gradient(135deg, #083344, #67e8f9)',
     title: '酸嘢',
     desc: '柳州特色酸品，芒果酸、萝卜酸脆爽开胃',
     detail: '酸嘢是柳州乃至广西地区极具特色的传统酸品美食。选用新鲜水果蔬菜，如芒果、萝卜、木瓜、黄瓜等，经过特制酸水腌制而成。口感脆爽酸甜，开胃解腻，是柳州人日常生活中不可或缺的小吃。无论是街头巷尾的酸嘢摊，还是高档餐厅的开胃前菜，酸嘢都以它独特的魅力征服着每一位食客的味蕾。',
@@ -65,7 +65,7 @@ const foods = [
     rating: 4.6,
   },
   {
-    gradient: 'linear-gradient(135deg, #451a03, #92400e)',
+    gradient: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)',
     title: '三江油茶',
     desc: '侗族传统饮品，茶叶炒制冲泡配米花花生',
     detail: '三江油茶是柳州三江侗族自治县的传统饮品，已有数百年历史。选用当地优质茶叶，经炒制后用特制木槌捶打，再以沸水冲泡，加入米花、花生、葱花等配料。茶汤浓郁醇厚，香气四溢，既是待客的最高礼节，也是侗家人日常生活中不可或缺的一部分。一碗油茶下肚，暖胃暖心，是体验侗族文化的最佳方式。',
@@ -85,7 +85,7 @@ function openDetail(food) {
     <!-- ===== 顶部 Banner ===== -->
     <section
       class="relative flex items-center justify-center overflow-hidden"
-      style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 25%, #fbbf24 55%, #f59e0b 85%, #ea580c 100%); min-height: 420px;"
+      style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 25%, #0ea5e9 55%, #0891b2 85%, #083344 100%); min-height: 420px;"
     >
       <!-- 装饰圆 -->
       <div class="absolute top-[-80px] right-[-60px] w-72 h-72 rounded-full bg-white/20" />
@@ -94,16 +94,16 @@ function openDetail(food) {
 
       <div class="relative z-10 text-center px-5">
         <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 tracking-wide mb-4">
-          品味<span class="text-orange-600">柳州</span>
+          品味<span class="text-sky-600">柳州</span>
         </h1>
         <p class="text-base md:text-lg text-slate-700 max-w-2xl mx-auto leading-relaxed">
           一碗粉一座城，从螺蛳粉开始读懂柳州
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-2">
-          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/60 text-orange-700 backdrop-blur-sm">非遗螺蛳粉</span>
-          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/60 text-orange-700 backdrop-blur-sm">特色小吃</span>
-          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/60 text-orange-700 backdrop-blur-sm">名店打卡</span>
-          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/60 text-orange-700 backdrop-blur-sm">美食街区</span>
+          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/60 text-sky-700 backdrop-blur-sm">非遗螺蛳粉</span>
+          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/60 text-sky-700 backdrop-blur-sm">特色小吃</span>
+          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/60 text-sky-700 backdrop-blur-sm">名店打卡</span>
+          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/60 text-sky-700 backdrop-blur-sm">美食街区</span>
         </div>
       </div>
     </section>
@@ -183,7 +183,7 @@ function openDetail(food) {
       <div class="food-map-card">
         <!-- 中间图标 -->
         <div class="food-map-icon-wrapper">
-          <svg class="w-12 h-12 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <svg class="w-12 h-12 text-sky-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498 4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 0 0-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0Z" />
           </svg>
         </div>
@@ -347,7 +347,7 @@ function openDetail(food) {
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, #f59e0b, #fb923c);
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
 }
 
 .food-item-content {
@@ -374,8 +374,8 @@ function openDetail(food) {
 
 /* ===== 美食地图卡片 ===== */
 .food-map-card {
-  background: linear-gradient(135deg, #fff7ed 0%, #fffbeb 50%, #fef3c7 100%);
-  border: 1px solid rgba(251, 191, 36, 0.25);
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #ecfeff 100%);
+  border: 1px solid rgba(14, 165, 233, 0.25);
   border-radius: 20px;
   padding: 40px 32px;
   text-align: center;
@@ -419,8 +419,8 @@ function openDetail(food) {
   border-radius: 20px;
   font-size: 13px;
   font-weight: 600;
-  color: #9a3412;
-  background: rgba(251, 191, 36, 0.2);
-  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: #075985;
+  background: rgba(14, 165, 233, 0.15);
+  border: 1px solid rgba(14, 165, 233, 0.3);
 }
 </style>

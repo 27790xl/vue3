@@ -5,19 +5,19 @@ import CardModal from '@/components/CardModal.vue'
 /* ===== 城市名片数据 ===== */
 const cityCards = [
   {
-    gradient: 'linear-gradient(135deg, #db2777, #f472b6)',
+    gradient: 'linear-gradient(135deg, #0c4a6e, #0284c7)',
     title: '紫荆花城',
     desc: '28万株紫荆花遍布全城，每年3-4月粉色花海如梦，柳州马拉松串联花城最美路线',
     icon: 'flower',
   },
   {
-    gradient: 'linear-gradient(135deg, #059669, #34d399)',
+    gradient: 'linear-gradient(135deg, #075985, #06b6d4)',
     title: '山水龙城',
     desc: '喀斯特地貌与柳江交融，城中有山、山中有城，百里柳江串起5座公园',
     icon: 'mountain',
   },
   {
-    gradient: 'linear-gradient(135deg, #7c3aed, #a78bfa)',
+    gradient: 'linear-gradient(135deg, #0e7490, #67e8f9)',
     title: '工业重镇',
     desc: '广西工业龙头，五菱汽车、柳工机械名扬海内外，工业博物馆见证百年辉煌',
     icon: 'gear',
@@ -33,7 +33,7 @@ const cityCards = [
 /* ===== 四季数据 ===== */
 const seasons = [
   {
-    gradient: 'linear-gradient(135deg, #db2777, #f472b6)',
+    gradient: 'linear-gradient(135deg, #164e63, #06b6d4)',
     tag: '3-4月',
     title: '春·紫荆花季',
     desc: '全城粉白花海，最佳观赏点环江滨水大道',
@@ -49,7 +49,7 @@ const seasons = [
     rating: 4.8,
   },
   {
-    gradient: 'linear-gradient(135deg, #d97706, #fbbf24)',
+    gradient: 'linear-gradient(135deg, #155e75, #0891b2)',
     tag: '10-11月',
     title: '秋·古镇秋色',
     desc: '窑埠古镇秋意浓，青砖黛瓦与红叶交织',
@@ -57,7 +57,7 @@ const seasons = [
     rating: 4.7,
   },
   {
-    gradient: 'linear-gradient(135deg, #dc2626, #f87171)',
+    gradient: 'linear-gradient(135deg, #083344, #0ea5e9)',
     tag: '12-2月',
     title: '冬·温泉养生',
     desc: '象州温泉热气蒸腾，冬日里最温暖的享受',
@@ -87,10 +87,10 @@ const transports = [
 
 /* ===== 风光墙数据 ===== */
 const sceneries = [
-  { gradient: 'linear-gradient(135deg, #0f766e, #2dd4bf)', label: '柳江全景' },
-  { gradient: 'linear-gradient(135deg, #b45309, #f97316)', label: '文慧桥' },
-  { gradient: 'linear-gradient(135deg, #4338ca, #818cf8)', label: '龙潭公园' },
-  { gradient: 'linear-gradient(135deg, #be123c, #fb7185)', label: '工业博物馆' },
+  { gradient: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)', label: '柳江全景' },
+  { gradient: 'linear-gradient(135deg, #075985, #0284c7)', label: '文慧桥' },
+  { gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)', label: '龙潭公园' },
+  { gradient: 'linear-gradient(135deg, #155e75, #0891b2)', label: '工业博物馆' },
 ]
 
 /* ===== Modal 控制 ===== */
@@ -106,7 +106,7 @@ function openModal(item) {
 <template>
   <div class="pt-14 md:pt-16">
     <!-- ==================== 顶部 Banner ==================== -->
-    <section class="relative overflow-hidden bg-gradient-to-br from-cyan-400 via-cyan-500 to-teal-400">
+    <section class="relative overflow-hidden bg-gradient-to-br from-cyan-400 via-sky-400 to-blue-500">
       <div class="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-20 text-center text-white">
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-4">魅力柳州</h1>
         <p class="text-lg md:text-xl text-cyan-50/90 max-w-xl mx-auto">山水工业城，宜居宜业宜游</p>
@@ -356,7 +356,7 @@ function openModal(item) {
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
 }
 .season-body {
   position: relative;
