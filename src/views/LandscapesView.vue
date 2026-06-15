@@ -5,6 +5,7 @@ import CarouselBanner from '@/components/CarouselBanner.vue'
 import ExperienceCards from '@/components/ExperienceCards.vue'
 import SeasonHighlights from '@/components/SeasonHighlights.vue'
 import TravelRoutes from '@/components/TravelRoutes.vue'
+import FoodFeatured from '@/components/FoodFeatured.vue'
 import DataStats from '@/components/DataStats.vue'
 import TravelerReviews from '@/components/TravelerReviews.vue'
 
@@ -49,6 +50,9 @@ function handleSearch() {
 
     <!-- 精选路线 -->
     <TravelRoutes />
+
+    <!-- 美食推荐 -->
+    <FoodFeatured />
 
     <!-- 数据统计 -->
     <DataStats />
