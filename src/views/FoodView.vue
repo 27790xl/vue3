@@ -198,7 +198,6 @@ function goToSection(id) { const el = document.getElementById(id); if (el) el.sc
           <div class="map-body">
             <h3 class="map-title">青云民生市场</h3>
             <p class="map-desc">柳州最local的早市美食聚集地，从清晨到午后，米粉、豆浆油条、酸嘢摊位林立，是体验柳州烟火气的第一站。</p>
-            <button class="map-zoom-btn" @click="openPreview(imgMapQingyun)">🔍 查看大图</button>
           </div>
         </div>
         <div class="map-card">
@@ -208,7 +207,6 @@ function goToSection(id) { const el = document.getElementById(id); if (el) el.sc
           <div class="map-body">
             <h3 class="map-title">五星美食街</h3>
             <p class="map-desc">柳州市中心的美食心脏，螺蛳粉老字号、夜市大排档、网红甜品店汇聚一街，从白天吃到深夜。</p>
-            <button class="map-zoom-btn" @click="openPreview(imgMapWuxing)">🔍 查看大图</button>
           </div>
         </div>
       </div>
@@ -317,9 +315,7 @@ function goToSection(id) { const el = document.getElementById(id); if (el) el.sc
 .map-img img { max-height: 100%; max-width: 100%; }
 .map-body { padding: 16px 20px 20px; }
 .map-title { font-size: 18px; font-weight: 700; color: #0c4a6e; margin-bottom: 6px; }
-.map-desc { font-size: 13px; color: #64748b; line-height: 1.6; margin-bottom: 10px; }
-.map-zoom-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; color: #0284c7; background: #e0f2fe; border: none; cursor: pointer; transition: all 0.2s; }
-.map-zoom-btn:hover { background: #bae6fd; color: #0c4a6e; }
+.map-desc { font-size: 13px; color: #64748b; line-height: 1.6; }
 
 /* ===== 图片预览弹窗 ===== */
 .img-preview-overlay {
