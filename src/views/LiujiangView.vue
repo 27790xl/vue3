@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import CardModal from '@/components/CardModal.vue'
 import CardRouteModal from '@/components/CardRouteModal.vue'
 import imgPanorama from '@/assets/images/lj-panorama.jpg'
+import imgNight from '@/assets/images/lj-night.jpg'
 import imgPanlongshan from '@/assets/images/lj-panlongshan.jpg'
 import imgWenmiao from '@/assets/images/lj-wenmiao.jpg'
 import imgYaobu from '@/assets/images/lj-yaobu.jpg'
@@ -129,7 +130,7 @@ function openRouteCard(route) {
     <!-- ===== 顶部 Banner ===== -->
     <section
       class="relative flex items-center justify-center overflow-hidden"
-      :style="{ backgroundImage: `url(${imgPanorama})`, backgroundSize: 'cover', backgroundPosition: 'center', minHeight: '420px' }"
+      :style="{ backgroundImage: `url(${imgNight})`, backgroundSize: 'cover', backgroundPosition: 'center', minHeight: '420px' }"
     >
       <div class="absolute inset-0 bg-gradient-to-b from-sky-900/40 via-sky-900/30 to-sky-900/60" />
       <!-- 装饰圆 -->
