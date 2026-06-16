@@ -73,20 +73,35 @@ function openRoute(r) {
       <p class="text-gray-500 mt-2 text-sm md:text-base">多条路线供你选择，总有一条适合你</p>
     </div>
 
-    <!-- 4列网格卡片 — 与热门体验尺寸一致 -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="flex flex-col gap-6">
       <div
         v-for="r in routes"
         :key="r.title"
-        class="route-card"
-        :style="{ background: r.gradient }"
+        class="route-row"
         @click="openRoute(r)"
       >
-        <span class="route-tag">{{ r.tag }}</span>
-        <div class="route-content">
+        <!-- 左侧：路线头部 -->
+        <div class="route-header" :style="{ background: r.gradient }">
+          <span class="route-tag">{{ r.tag }}</span>
           <h3 class="route-title">{{ r.title }}</h3>
           <p class="route-desc">{{ r.desc }}</p>
           <span class="route-steps-count">{{ r.steps.length }}个站点</span>
+        </div>
+
+        <!-- 右侧：横向时间线 -->
+        <div class="route-timeline">
+          <div
+            v-for="(s, i) in r.steps"
+            :key="i"
+            class="tl-step"
+          >
+            <span class="tl-time">{{ s.time }}</span>
+            <div class="tl-dot-wrap">
+              <span class="tl-dot" :style="{ background: i === 0 ? '#0369a1' : '#94a3b8' }" />
+              <span v-if="i < r.steps.length - 1" class="tl-line" />
+            </div>
+            <span class="tl-text">{{ s.text }}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -97,59 +112,63 @@ function openRoute(r) {
 </template>
 
 <style scoped>
-/* 卡片 — 280x220 与其他模块一致 */
-.route-card {
-  position: relative;
-  width: 100%;
-  height: 220px;
+/* 路线行 */
+.route-row {
+  display: flex;
   border-radius: 16px;
-  padding: 20px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.route-row:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+/* 左侧头部 */
+.route-header {
+  flex: 0 0 200px;
+  padding: 24px 20px;
   color: #fff;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
+  position: relative;
   overflow: hidden;
-  cursor: pointer;
-  transition: box-shadow 0.35s ease;
 }
-.route-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.55) 100%);
-  pointer-events: none;
-}
-.route-card:hover {
-  box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+@media (max-width: 639px) {
+  .route-row {
+    flex-direction: column;
+  }
+  .route-header {
+    flex: none;
+    padding: 18px 16px;
+  }
 }
 
 .route-tag {
-  position: relative;
-  z-index: 2;
+  display: inline-block;
   align-self: flex-start;
-  padding: 4px 10px;
+  padding: 3px 10px;
   border-radius: 20px;
   font-size: 11px;
   font-weight: 600;
-  color: #fff;
-  background: linear-gradient(135deg, #0284c7, #0ea5e9);
-}
-
-.route-content {
-  position: relative;
-  z-index: 2;
-  margin-top: auto;
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(4px);
+  margin-bottom: 10px;
 }
 
 .route-title {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 800;
   margin-bottom: 4px;
 }
 
 .route-desc {
   font-size: 12px;
-  color: rgba(255,255,255,0.85);
+  color: rgba(255, 255, 255, 0.85);
   line-height: 1.5;
   margin-bottom: 8px;
 }
@@ -158,5 +177,71 @@ function openRoute(r) {
   font-size: 12px;
   font-weight: 600;
   color: #67e8f9;
+}
+
+/* 右侧时间线 */
+.route-timeline {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 20px 24px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+.route-timeline::-webkit-scrollbar { height: 4px; }
+.route-timeline::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+.tl-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 110px;
+  text-align: center;
+  position: relative;
+}
+
+.tl-time {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0369a1;
+  white-space: nowrap;
+}
+
+.tl-dot-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.tl-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 0 0 3px rgba(3, 105, 161, 0.12);
+}
+
+.tl-line {
+  position: absolute;
+  left: calc(50% + 8px);
+  width: calc(100% - 4px);
+  height: 2px;
+  background: #e2e8f0;
+  z-index: 1;
+}
+
+.tl-text {
+  font-size: 12px;
+  color: #475569;
+  font-weight: 500;
+  line-height: 1.4;
+  max-width: 100px;
 }
 </style>

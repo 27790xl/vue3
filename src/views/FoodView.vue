@@ -245,26 +245,27 @@ function goToSection(id) { const el = document.getElementById(id); if (el) el.sc
           </svg>
         </div>
 
-        <!-- 美食时间线 -->
+        <!-- 美食时间线：上行食物名，下行圆点+箭头 -->
         <div class="food-timeline-wrapper">
-          <div class="food-timeline-track">
-            <div v-for="(item, i) in foodTimeline" :key="item.name" class="food-timeline-item">
-              <!-- 上方食物名 -->
-              <div class="tl-food-name" :class="i % 2 === 0 ? 'tl-above' : 'tl-below'">
+          <div class="food-timeline-box">
+            <!-- 上行：食物名称 -->
+            <div class="tl-names-row">
+              <div v-for="item in foodTimeline" :key="item.name" class="tl-name-col">
                 <span class="tl-food-text">{{ item.name }}</span>
                 <span class="tl-food-cat">{{ item.cat }}</span>
               </div>
-              <!-- 圆点+连接线 -->
-              <div class="tl-node-wrap">
-                <div class="tl-dot" />
-                <div class="tl-arrow" v-if="i < foodTimeline.length - 1">
-                  <svg width="24" height="12" viewBox="0 0 24 12"><path d="M0 6h18M14 2l4 4-4 4" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <!-- 下行：连线 + 圆点 + 箭头，列宽与上行对齐 -->
+            <div class="tl-track-row">
+              <div class="tl-line-bg" />
+              <div class="tl-dots-row">
+                <div v-for="(item, i) in foodTimeline" :key="'dot-' + item.name" class="tl-dot-col">
+                  <div class="tl-dot" />
+                  <div v-if="i < foodTimeline.length - 1" class="tl-arrow-seg">
+                    <div class="tl-arrow-line" />
+                    <div class="tl-arrow-head" />
+                  </div>
                 </div>
-              </div>
-              <!-- 下方食物名 -->
-              <div class="tl-food-name" :class="i % 2 === 0 ? 'tl-below' : 'tl-above'">
-                <span class="tl-food-text">{{ item.name }}</span>
-                <span class="tl-food-cat">{{ item.cat }}</span>
               </div>
             </div>
           </div>
@@ -373,34 +374,27 @@ function goToSection(id) { const el = document.getElementById(id); if (el) el.sc
   100% { opacity: 0; stroke-dashoffset: 0; }
 }
 
-/* ===== 美食时间线 ===== */
+/* ===== 美食时间线(单行) ===== */
 .food-timeline-wrapper {
-  overflow-x: auto; padding-bottom: 12px;
+  overflow-x: auto; padding-bottom: 8px;
   scrollbar-width: thin; scrollbar-color: #fde68a transparent;
 }
 .food-timeline-wrapper::-webkit-scrollbar { height: 4px; }
 .food-timeline-wrapper::-webkit-scrollbar-thumb { background: #fde68a; border-radius: 4px; }
 
-.food-timeline-track {
-  display: flex; align-items: stretch; gap: 0;
-  min-width: max-content; padding: 20px 16px 40px;
+.food-timeline-box {
+  min-width: max-content; padding: 20px 24px 30px;
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
 }
 
-.food-timeline-item {
-  display: flex; flex-direction: column; align-items: center;
-  position: relative; min-width: 120px;
+/* 上行：食物名称 */
+.tl-names-row {
+  display: flex; align-items: flex-end; gap: 60px;
 }
-
-/* 食物名(上方/下方交替) */
-.tl-food-name {
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  min-height: 48px; justify-content: flex-end; padding-bottom: 12px;
+.tl-name-col {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  width: 90px; text-align: center;
 }
-.tl-food-name.tl-below {
-  justify-content: flex-start; padding-bottom: 0; padding-top: 12px;
-  order: 3;
-}
-.tl-food-name.tl-above { order: 1; }
 
 .tl-food-text {
   font-size: 16px; font-weight: 800; color: #78350f; white-space: nowrap;
@@ -410,16 +404,48 @@ function goToSection(id) { const el = document.getElementById(id); if (el) el.sc
   padding: 2px 10px; border-radius: 12px; font-weight: 600; white-space: nowrap;
 }
 
-/* 圆点+箭头(中行) */
-.tl-node-wrap {
-  display: flex; align-items: center; order: 2;
+/* 下行：连线 + 圆点 + 箭头，列宽与上行对齐 */
+.tl-track-row {
+  position: relative; width: 100%;
 }
+.tl-line-bg {
+  position: absolute; top: 50%; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, #fde68a, #fbbf24, #f59e0b, #fbbf24, #fde68a);
+  border-radius: 2px; transform: translateY(-50%);
+}
+
+.tl-dots-row {
+  display: flex; align-items: center; justify-content: center;
+  gap: 60px; position: relative; z-index: 1;
+}
+
+.tl-dot-col {
+  width: 90px; display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+
 .tl-dot {
-  width: 14px; height: 14px; border-radius: 50%;
+  width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0;
   background: #f59e0b; border: 3px solid #fef3c7;
-  box-shadow: 0 0 0 3px rgba(245,158,11,0.2); flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(245,158,11,0.2), 0 2px 8px rgba(245,158,11,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
 }
-.tl-arrow {
-  display: flex; align-items: center; margin: 0 4px;
+.tl-dot:hover {
+  transform: scale(1.4);
+  box-shadow: 0 0 0 6px rgba(245,158,11,0.3), 0 4px 16px rgba(245,158,11,0.4);
+}
+
+.tl-arrow-seg {
+  position: absolute; left: calc(100% + 4px); top: 50%; transform: translateY(-50%);
+  width: 52px; display: flex; align-items: center;
+}
+.tl-arrow-line {
+  flex: 1; height: 2px; background: #fbbf24;
+}
+.tl-arrow-head {
+  width: 0; height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 10px solid #f59e0b;
 }
 </style>

@@ -1,52 +1,52 @@
 <script setup>
 const reviews = [
   {
-    quote: '啊啊啊啊我今天就住这个湖心里面，这个视角也太美了',
-    name: 'Joyride阿浩',
-    initial: 'J',
+    content: '螺蛳粉真的上头 第一天嫌臭第三天主动找店嗦',
+    name: '奶茶半糖',
+    initial: '奶',
     color: '#0284c7',
-    bg: 'linear-gradient(135deg, #e0f2fe, #bae6fd)',
-    border: '#7dd3fc',
+    likes: 2341,
+    source: '抖音',
   },
   {
-    quote: '人生就是一场出现又离开的告别',
-    name: '云边有个小卖部',
-    initial: '云',
+    content: '夜游柳江那个瀑布灯光绝了 拍了100张照片根本停不下来',
+    name: '阿伟今天不上班',
+    initial: '阿',
     color: '#0891b2',
-    bg: 'linear-gradient(135deg, #cffafe, #a5f3fc)',
-    border: '#67e8f9',
+    likes: 1876,
+    source: '抖音',
   },
   {
-    quote: '柳州的自然景观实在太完美了，就像一个聚宝盆',
-    name: '语文王老撕',
-    initial: '语',
+    content: '龙潭公园免费的？？544公顷免费？？我震惊了',
+    name: '小陈在路上',
+    initial: '陈',
     color: '#075985',
-    bg: 'linear-gradient(135deg, #e0f7fa, #b2ebf2)',
-    border: '#22d3ee',
+    likes: 3102,
+    source: '抖音',
   },
   {
-    quote: '三线城市有这么美的夜景很厉害了',
-    name: '宸镜拾光',
-    initial: '宸',
+    content: '窑埠古镇晚上去 灯一开直接穿越 建议穿汉服去拍',
+    name: '摄影师老周',
+    initial: '周',
     color: '#0e7490',
-    bg: 'linear-gradient(135deg, #ecfeff, #cffafe)',
-    border: '#67e8f9',
+    likes: 954,
+    source: '抖音',
   },
   {
-    quote: '昨天刚从柳州回来，蛋散好好吃，可惜我就买了一个',
-    name: '小月音迹',
-    initial: '小',
+    content: '三月去的 紫荆花全城都是粉的 连桥上都是 随手拍都是壁纸',
+    name: '一只小鹿呀',
+    initial: '鹿',
     color: '#0c4a6e',
-    bg: 'linear-gradient(135deg, #e0f2fe, #e0f7fa)',
-    border: '#7dd3fc',
+    likes: 4210,
+    source: '抖音',
   },
   {
-    quote: '可惜今天去了龙潭公园，没得去看',
-    name: '魚',
-    initial: '魚',
+    content: '从广州坐高铁过来才3个多小时 周末直接说走就走 太方便了',
+    name: '大雄爱旅行',
+    initial: '雄',
     color: '#06b6d4',
-    bg: 'linear-gradient(135deg, #cffafe, #ecfeff)',
-    border: '#67e8f9',
+    likes: 1203,
+    source: '抖音',
   },
 ]
 </script>
@@ -55,46 +55,50 @@ const reviews = [
   <section class="max-w-7xl mx-auto px-5 md:px-8 py-12">
     <div class="mb-8">
       <h2 class="text-2xl md:text-3xl font-bold text-gray-800">精选评价</h2>
-      <p class="text-gray-500 mt-2 text-sm md:text-base">来自抖音用户的心声</p>
+      <p class="text-gray-500 mt-2 text-sm md:text-base">来自游客的真实评论</p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="flex flex-col divide-y divide-gray-100">
       <div
         v-for="r in reviews"
         :key="r.name"
-        class="review-card"
-        :style="{ background: r.bg, borderColor: r.border }"
+        class="review-item"
       >
-        <!-- 头部：头像 + 用户名 -->
+        <!-- 头部：头像 + 用户名 + 来源 -->
         <div class="review-header">
           <div class="avatar" :style="{ background: r.color }">
             {{ r.initial }}
           </div>
-          <span class="review-name">{{ r.name }}</span>
+          <div class="review-meta">
+            <span class="review-name">{{ r.name }}</span>
+            <span class="review-source">{{ r.source }}用户</span>
+          </div>
         </div>
 
-        <!-- 引号 -->
-        <svg class="quote-icon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" opacity="0.12">
-          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zM0 21v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151C7.563 6.068 6 8.789 6 11h4v10H0z"/>
-        </svg>
+        <!-- 评论正文 -->
+        <p class="review-text">{{ r.content }}</p>
 
-        <!-- 评价正文 -->
-        <p class="review-text">"{{ r.quote }}"</p>
+        <!-- 底部：点赞 -->
+        <div class="review-footer">
+          <span class="like-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            {{ r.likes >= 1000 ? (r.likes / 1000).toFixed(1) + 'k' : r.likes }}
+          </span>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.review-card {
-  border-radius: 16px;
-  padding: 24px;
-  border: 1.5px solid;
-  transition: all 0.3s ease;
+/* 评论区列表 */
+.review-item {
+  padding: 16px 0;
 }
-.review-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+.review-item:first-child {
+  padding-top: 0;
 }
 
 /* 头像 + 用户名 */
@@ -102,34 +106,56 @@ const reviews = [
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 .avatar {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   color: #fff;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
+.review-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
 .review-name {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   color: #374151;
 }
-
-.quote-icon {
-  margin-bottom: 10px;
-  color: #0ea5e9;
+.review-source {
+  font-size: 11px;
+  color: #9ca3af;
 }
 
 .review-text {
   font-size: 14px;
-  color: #4b5563;
-  line-height: 1.8;
+  color: #1f2937;
+  line-height: 1.7;
+  margin-bottom: 8px;
+  padding-left: 42px;
+}
+
+.review-footer {
+  padding-left: 42px;
+}
+.like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.like-btn:hover {
+  color: #f87171;
 }
 </style>
