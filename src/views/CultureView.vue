@@ -93,6 +93,33 @@ function openDetail(item) {
   currentItem.value = item
   showModal.value = true
 }
+
+/* ===== 底部 CTA: 文化路线卡片 ===== */
+const cultureRouteCards = [
+  {
+    emoji: '🎭', title: '非遗探秘', desc: '走进柳州非遗，感受千年技艺传承',
+    tag: '必看', gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)',
+    target: 'culture-ethnic',
+    steps: ['侗族大歌 UNESCO非遗', '苗族银饰锻造工艺', '螺蛳粉制作技艺', '油纸伞艺术展', '柳州博物馆深度游'],
+  },
+  {
+    emoji: '🏯', title: '民族风情', desc: '壮苗侗瑶，多彩民族文化之旅',
+    tag: '体验', gradient: 'linear-gradient(135deg, #075985, #0284c7)',
+    target: 'culture-ethnic',
+    steps: ['程阳八寨侗寨鼓楼', '融水苗寨芦笙舞', '三月三歌圩对歌', '瑶族盘王节庆典', '多民族美食共赏'],
+  },
+  {
+    emoji: '📜', title: '历史寻踪', desc: '从柳宗元到刘三姐，千年文脉',
+    tag: '人文', gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)',
+    target: 'culture-ethnic',
+    steps: ['柳侯祠拜谒柳宗元', '鱼峰山刘三姐传歌', '柳州文庙祭祀大典', '白莲洞史前遗址', '柳州工业博物馆'],
+  },
+]
+
+function goToSection(id) {
+  const el = document.getElementById(id)
+  if (el) el.scrollIntoView({ behavior: 'smooth' })
+}
 </script>
 
 <template>
@@ -265,32 +292,61 @@ function openDetail(item) {
       </div>
     </section>
 
-    <!-- ===== 底部 CTA ===== -->
+    <!-- ===== 底部 CTA: 文化路线动画演示 ===== -->
     <section class="max-w-7xl mx-auto px-5 md:px-8 py-12 mb-8">
-      <div class="rounded-3xl p-10 md:p-16 text-center"
-           style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0ea5e9 100%);">
-        <h2 class="text-2xl md:text-4xl font-extrabold text-white mb-4">
-          沉浸柳州,体验千年文化
-        </h2>
-        <p class="text-sky-100 mb-8 max-w-lg mx-auto text-base md:text-lg">
-          从侗族大歌到螺蛳粉非遗,亲手触摸这座城市的文化脉搏
-        </p>
-        <div class="flex flex-wrap items-center justify-center gap-4">
-          <router-link to="/food"
-            class="inline-flex items-center gap-2 px-8 py-3 md:px-10 md:py-4 rounded-full text-base md:text-lg font-bold
-                   text-sky-700 shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95"
-            style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
-            品味柳州美食
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </router-link>
-          <router-link to="/landscapes"
-            class="inline-flex items-center gap-2 px-8 py-3 md:px-10 md:py-4 rounded-full text-base md:text-lg font-bold
-                   text-white border-2 border-white/30 hover:bg-white/10 transition-all">
-            探索更多路线
-          </router-link>
+      <div class="rounded-3xl p-8 md:p-14 bg-gradient-to-br from-sky-50 via-white to-blue-50 border border-sky-100 shadow-lg shadow-sky-100/50">
+
+        <div class="text-center mb-10">
+          <h2 class="text-2xl md:text-4xl font-extrabold text-slate-800 mb-3">
+            沉浸柳州,体验千年文化
+          </h2>
+          <p class="text-slate-500 max-w-lg mx-auto text-base">
+            从侗族大歌到螺蛳粉非遗,亲手触摸这座城市的文化脉搏
+          </p>
         </div>
+
+        <!-- SVG 文化路线动画 -->
+        <div class="flex justify-center mb-12 overflow-hidden">
+          <svg class="river-svg" viewBox="0 0 720 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="river-path" d="M10 50 C80 10, 150 90, 230 50 C310 10, 370 90, 450 50 C530 10, 590 90, 710 50" stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round" />
+            <path class="river-glow" d="M10 50 C80 10, 150 90, 230 50 C310 10, 370 90, 450 50 C530 10, 590 90, 710 50" stroke="#0ea5e9" stroke-width="2" fill="none" stroke-linecap="round" />
+            <circle class="boat-dot boat-1" cx="0" cy="50" r="6" fill="#0ea5e9" opacity="0.8" />
+            <circle class="boat-dot boat-2" cx="0" cy="50" r="5" fill="#38bdf8" opacity="0.6" />
+            <circle class="boat-dot boat-3" cx="0" cy="50" r="4" fill="#7dd3fc" opacity="0.5" />
+            <circle cx="130" cy="50" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
+            <text x="130" y="36" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">侗族大歌</text>
+            <circle cx="330" cy="50" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
+            <text x="330" y="36" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">程阳八寨</text>
+            <circle cx="530" cy="50" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
+            <text x="530" y="36" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">三月三歌圩</text>
+          </svg>
+        </div>
+
+        <!-- 3列文化路线卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            v-for="(card, ci) in cultureRouteCards"
+            :key="card.title"
+            class="animate__animated animate__fadeInUp route-card-new"
+            :style="{ animationDelay: ci * 0.2 + 's' }"
+            @click="goToSection(card.target)"
+          >
+            <div class="route-num" :style="{ background: card.gradient }">{{ card.emoji }}</div>
+            <div class="route-header">
+              <span class="route-badge">{{ card.tag }}</span>
+              <h4 class="route-name">{{ card.title }}</h4>
+              <p class="route-sub">{{ card.desc }}</p>
+            </div>
+            <div class="route-steps-preview">
+              <div v-for="(s, si) in card.steps" :key="si" class="step-dot-row">
+                <div class="step-dot-mini" />
+                <span class="step-text-mini">{{ s }}</span>
+              </div>
+            </div>
+            <div class="route-action">开始探索 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -529,4 +585,27 @@ function openDetail(item) {
   color: #64748b;
   line-height: 1.6;
 }
+
+/* ===== SVG 动画 + CTA 卡片 ===== */
+.river-svg { width: 100%; max-width: 680px; height: auto; }
+.river-path { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawRiver 3s ease-in-out forwards; }
+.river-glow { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawRiver 3s ease-in-out 0.3s forwards; filter: blur(1px); }
+@keyframes drawRiver { to { stroke-dashoffset: 0; } }
+.boat-dot { animation: boatFloat 5s ease-in-out infinite; }
+.boat-1 { animation-delay: 0s; } .boat-2 { animation-delay: 1.5s; } .boat-3 { animation-delay: 3s; }
+@keyframes boatFloat {
+  0% { transform: translate(0px,0px); opacity:.3; } 25% { transform: translate(180px,-20px); opacity:1; }
+  50% { transform: translate(360px,5px); opacity:1; } 75% { transform: translate(540px,-15px); opacity:.8; }
+  100% { transform: translate(720px,0px); opacity:.2; }
+}
+.route-card-new { background:#fff; border:1px solid #e0f2fe; border-radius:20px; padding:28px 24px 24px; cursor:pointer; transition:all .35s; box-shadow:0 2px 12px rgba(14,165,233,.06); display:flex; flex-direction:column; min-height:320px; }
+.route-card-new:hover { transform:translateY(-6px); box-shadow:0 12px 32px rgba(14,165,233,.15); border-color:#7dd3fc; }
+.route-num { width:44px; height:44px; border-radius:14px; color:#fff; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
+.route-header { margin-bottom:18px; } .route-badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; color:#0284c7; background:#e0f2fe; margin-bottom:8px; }
+.route-name { font-size:19px; font-weight:800; color:#0c4a6e; margin-bottom:4px; } .route-sub { font-size:13px; color:#64748b; line-height:1.5; }
+.route-steps-preview { flex:1; display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
+.step-dot-row { display:flex; align-items:center; gap:10px; } .step-dot-mini { width:8px; height:8px; border-radius:50%; background:#7dd3fc; flex-shrink:0; }
+.step-text-mini { font-size:12px; color:#64748b; line-height:1.3; }
+.route-action { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:#0ea5e9; padding-top:14px; border-top:1px solid #e0f2fe; transition:gap .3s; }
+.route-card-new:hover .route-action { gap:10px; color:#0284c7; }
 </style>

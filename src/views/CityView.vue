@@ -101,6 +101,27 @@ function openModal(item) {
   currentSeason.value = item
   modalVisible.value = true
 }
+
+/* ===== 底部 CTA: 城市探索卡片 ===== */
+const cityRouteCards = [
+  {
+    emoji: '🌸', title: '紫荆花季', desc: '28万株紫荆齐放，全城粉色花海',
+    tag: '3-4月限定', gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)',
+    link: null, steps: ['环江滨水大道赏花', '凤凰岭大桥打卡', '紫荆花马拉松', '窑埠古镇花海', '马鞍山俯瞰粉色龙城'],
+  },
+  {
+    emoji: '🏭', title: '工业记忆', desc: '百年工业重镇，见证柳州制造',
+    tag: '历史', gradient: 'linear-gradient(135deg, #075985, #0284c7)',
+    link: null, steps: ['柳州工业博物馆', '五菱汽车参观', '柳工机械展示', '百年工业历程展', '文创区工业艺术'],
+  },
+  {
+    emoji: '🏞️', title: '山水龙城', desc: '城中有山、山中有城',
+    tag: '必游', gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)',
+    link: '/landscapes', steps: ['龙潭公园漫步', '马鞍山登顶', '百里柳江夜游', '蟠龙山瀑布群', '窑埠古镇夜景'],
+  },
+]
+
+function scrollTop() { window.scrollTo({ top: 0, behavior: 'smooth' }) }
 </script>
 
 <template>
@@ -253,22 +274,61 @@ function openModal(item) {
       </div>
     </section>
 
-    <!-- ==================== 底部 CTA ==================== -->
+    <!-- ==================== 底部 CTA: 城市探索动画 ==================== -->
     <section class="max-w-7xl mx-auto px-5 md:px-8 py-12 mb-8">
-      <div class="rounded-3xl p-10 md:p-16 text-center"
-           style="background: linear-gradient(135deg, #0891b2 0%, #06b6d4 50%, #67e8f9 100%);">
-        <h2 class="text-2xl md:text-4xl font-extrabold text-white mb-4">
-          欢迎来到柳州
-        </h2>
-        <p class="text-cyan-50/90 mb-8 max-w-lg mx-auto text-base md:text-lg">
-          山水与工业共生,宜居与宜游并存
-        </p>
-        <router-link to="/landscapes"
-          class="inline-flex items-center gap-2 px-10 py-4 rounded-full text-lg font-bold
-                 text-cyan-700 shadow-2xl transition-all duration-300 hover:scale-105 active:scale-95"
-          style="background: linear-gradient(135deg, #fef3c7, #fde68a);">
-          立即开启柳州之旅 →
-        </router-link>
+      <div class="rounded-3xl p-8 md:p-14 bg-gradient-to-br from-sky-50 via-white to-blue-50 border border-sky-100 shadow-lg shadow-sky-100/50">
+
+        <div class="text-center mb-10">
+          <h2 class="text-2xl md:text-4xl font-extrabold text-slate-800 mb-3">
+            欢迎来到柳州
+          </h2>
+          <p class="text-slate-500 max-w-lg mx-auto text-base">
+            山水与工业共生,宜居与宜游并存
+          </p>
+        </div>
+
+        <!-- SVG 城市路线动画 -->
+        <div class="flex justify-center mb-12 overflow-hidden">
+          <svg class="river-svg" viewBox="0 0 720 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="river-path" d="M10 50 C80 10, 150 90, 230 50 C310 10, 370 90, 450 50 C530 10, 590 90, 710 50" stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round" />
+            <path class="river-glow" d="M10 50 C80 10, 150 90, 230 50 C310 10, 370 90, 450 50 C530 10, 590 90, 710 50" stroke="#0ea5e9" stroke-width="2" fill="none" stroke-linecap="round" />
+            <circle class="boat-dot boat-1" cx="0" cy="50" r="6" fill="#0ea5e9" opacity="0.8" />
+            <circle class="boat-dot boat-2" cx="0" cy="50" r="5" fill="#38bdf8" opacity="0.6" />
+            <circle class="boat-dot boat-3" cx="0" cy="50" r="4" fill="#7dd3fc" opacity="0.5" />
+            <circle cx="130" cy="50" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
+            <text x="130" y="36" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">紫荆花城</text>
+            <circle cx="330" cy="50" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
+            <text x="330" y="36" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">工业博物馆</text>
+            <circle cx="530" cy="50" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
+            <text x="530" y="36" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">龙潭公园</text>
+          </svg>
+        </div>
+
+        <!-- 3列城市探索卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            v-for="(card, ci) in cityRouteCards"
+            :key="card.title"
+            class="animate__animated animate__fadeInUp route-card-new"
+            :style="{ animationDelay: ci * 0.2 + 's' }"
+            @click="card.link ? $router.push(card.link) : scrollTop()"
+          >
+            <div class="route-num" :style="{ background: card.gradient }">{{ card.emoji }}</div>
+            <div class="route-header">
+              <span class="route-badge">{{ card.tag }}</span>
+              <h4 class="route-name">{{ card.title }}</h4>
+              <p class="route-sub">{{ card.desc }}</p>
+            </div>
+            <div class="route-steps-preview">
+              <div v-for="(s, si) in card.steps" :key="si" class="step-dot-row">
+                <div class="step-dot-mini" />
+                <span class="step-text-mini">{{ s }}</span>
+              </div>
+            </div>
+            <div class="route-action">前往探索 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -441,4 +501,26 @@ function openModal(item) {
   .season-card { height: 200px; }
   .scenery-block { height: 150px; }
 }
+
+/* ===== SVG 动画 + CTA 卡片 ===== */
+.river-svg { width: 100%; max-width: 680px; height: auto; }
+.river-path { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawRiver 3s ease-in-out forwards; }
+.river-glow { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawRiver 3s ease-in-out 0.3s forwards; filter: blur(1px); }
+@keyframes drawRiver { to { stroke-dashoffset: 0; } }
+.boat-dot { animation: boatFloat 5s ease-in-out infinite; } .boat-1 { animation-delay: 0s; } .boat-2 { animation-delay: 1.5s; } .boat-3 { animation-delay: 3s; }
+@keyframes boatFloat {
+  0% { transform: translate(0px,0px); opacity:.3; } 25% { transform: translate(180px,-20px); opacity:1; }
+  50% { transform: translate(360px,5px); opacity:1; } 75% { transform: translate(540px,-15px); opacity:.8; }
+  100% { transform: translate(720px,0px); opacity:.2; }
+}
+.route-card-new { background:#fff; border:1px solid #e0f2fe; border-radius:20px; padding:28px 24px 24px; cursor:pointer; transition:all .35s; box-shadow:0 2px 12px rgba(14,165,233,.06); display:flex; flex-direction:column; min-height:320px; }
+.route-card-new:hover { transform:translateY(-6px); box-shadow:0 12px 32px rgba(14,165,233,.15); border-color:#7dd3fc; }
+.route-num { width:44px; height:44px; border-radius:14px; color:#fff; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
+.route-header { margin-bottom:18px; } .route-badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; color:#0284c7; background:#e0f2fe; margin-bottom:8px; }
+.route-name { font-size:19px; font-weight:800; color:#0c4a6e; margin-bottom:4px; } .route-sub { font-size:13px; color:#64748b; line-height:1.5; }
+.route-steps-preview { flex:1; display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
+.step-dot-row { display:flex; align-items:center; gap:10px; } .step-dot-mini { width:8px; height:8px; border-radius:50%; background:#7dd3fc; flex-shrink:0; }
+.step-text-mini { font-size:12px; color:#64748b; line-height:1.3; }
+.route-action { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:#0ea5e9; padding-top:14px; border-top:1px solid #e0f2fe; transition:gap .3s; }
+.route-card-new:hover .route-action { gap:10px; color:#0284c7; }
 </style>

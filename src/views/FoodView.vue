@@ -78,6 +78,33 @@ function openDetail(food) {
   currentFood.value = food
   showModal.value = true
 }
+
+/* ===== 底部 CTA: 美食路线卡片 ===== */
+const foodRouteCards = [
+  {
+    emoji: '🍜', title: '嗦粉之旅', desc: '从螺蛳粉开始，解锁柳州味道',
+    tag: '必吃', gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)',
+    target: 'food-main',
+    steps: ['五星街老字号螺蛳粉', '聚宝/秋菊经典打卡', '西环肥仔深夜排队', '配冰镇豆奶解辣', '打包酸嘢继续战斗'],
+  },
+  {
+    emoji: '🥢', title: '小吃巡礼', desc: '街头巷尾，每一口都是惊喜',
+    tag: '地道', gradient: 'linear-gradient(135deg, #075985, #0284c7)',
+    target: 'food-main',
+    steps: ['青云市场早餐巡礼', '融安滤粉现做现吃', '酸嘢摊芒果萝卜双拼', '三江油茶配米花', '窑埠古镇夜市扫街'],
+  },
+  {
+    emoji: '🌙', title: '宵夜江湖', desc: '入夜后的柳州，烟火气最浓',
+    tag: '夜生活', gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)',
+    target: 'food-main',
+    steps: ['鸭脚煲配螺蛳汤', '烤鱼摊江湖菜', '五星街夜市大排档', '冰花甜品收官', '窑埠古镇酒吧街'],
+  },
+]
+
+function goToSection(id) {
+  const el = document.getElementById(id)
+  if (el) el.scrollIntoView({ behavior: 'smooth' })
+}
 </script>
 
 <template>
@@ -202,28 +229,68 @@ function openDetail(food) {
       </div>
     </section>
 
-    <!-- ===== 底部 CTA ===== -->
+    <!-- ===== 底部 CTA: 美食路线动画演示 ===== -->
     <section class="max-w-7xl mx-auto px-5 md:px-8 py-12 mb-8">
-      <div
-        class="rounded-2xl p-10 md:p-16 text-center"
-        style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0ea5e9 100%);"
-      >
-        <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">
-          准备好你的味蕾了吗？柳州美食等着你
-        </h2>
-        <p class="text-sky-100 mb-8 max-w-lg mx-auto">
-          一碗粉一座城，从舌尖开始，读懂这座山水之城
-        </p>
-        <button
-          class="inline-flex items-center gap-2 px-10 py-4 rounded-full text-lg font-bold text-sky-700 shadow-lg transition-all duration-300 hover:scale-105 active:scale-98"
-          style="background: linear-gradient(135deg, #fef3c7, #fde68a);"
-          @click="document.getElementById('food-main').scrollIntoView({ behavior: 'smooth' })"
-        >
-          开始你的美食之旅
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+      <div class="rounded-3xl p-8 md:p-14 bg-gradient-to-br from-sky-50 via-white to-blue-50 border border-sky-100 shadow-lg shadow-sky-100/50">
+
+        <div class="text-center mb-10">
+          <h2 class="text-2xl md:text-4xl font-extrabold text-slate-800 mb-3">
+            准备好你的味蕾了吗？柳州美食等着你
+          </h2>
+          <p class="text-slate-500 max-w-lg mx-auto text-base">
+            一碗粉一座城，从舌尖开始，读懂这座山水之城
+          </p>
+        </div>
+
+        <!-- SVG 美食路线动画 -->
+        <div class="flex justify-center mb-12 overflow-hidden">
+          <svg class="river-svg" viewBox="0 0 720 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 路径 -->
+            <path class="river-path"
+              d="M10 50 C80 10, 150 90, 230 50 C310 10, 370 90, 450 50 C530 10, 590 90, 710 50"
+              stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round" />
+            <path class="river-glow"
+              d="M10 50 C80 10, 150 90, 230 50 C310 10, 370 90, 450 50 C530 10, 590 90, 710 50"
+              stroke="#0ea5e9" stroke-width="2" fill="none" stroke-linecap="round" />
+            <circle class="boat-dot boat-1" cx="0" cy="50" r="6" fill="#0ea5e9" opacity="0.8" />
+            <circle class="boat-dot boat-2" cx="0" cy="50" r="5" fill="#38bdf8" opacity="0.6" />
+            <circle class="boat-dot boat-3" cx="0" cy="50" r="4" fill="#7dd3fc" opacity="0.5" />
+
+            <!-- 地标 -->
+            <circle cx="130" cy="50" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
+            <text x="130" y="36" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">螺蛳粉</text>
+            <circle cx="330" cy="50" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
+            <text x="330" y="36" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">酸嘢小吃</text>
+            <circle cx="530" cy="50" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
+            <text x="530" y="36" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">油茶</text>
           </svg>
-        </button>
+        </div>
+
+        <!-- 3列美食路线卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            v-for="(card, ci) in foodRouteCards"
+            :key="card.title"
+            class="animate__animated animate__fadeInUp route-card-new"
+            :style="{ animationDelay: ci * 0.2 + 's' }"
+            @click="goToSection(card.target)"
+          >
+            <div class="route-num" :style="{ background: card.gradient }">{{ card.emoji }}</div>
+            <div class="route-header">
+              <span class="route-badge">{{ card.tag }}</span>
+              <h4 class="route-name">{{ card.title }}</h4>
+              <p class="route-sub">{{ card.desc }}</p>
+            </div>
+            <div class="route-steps-preview">
+              <div v-for="(s, si) in card.steps" :key="si" class="step-dot-row">
+                <div class="step-dot-mini" />
+                <span class="step-text-mini">{{ s }}</span>
+              </div>
+            </div>
+            <div class="route-action">开始探索 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -423,4 +490,38 @@ function openDetail(food) {
   background: rgba(14, 165, 233, 0.15);
   border: 1px solid rgba(14, 165, 233, 0.3);
 }
+
+/* ===== SVG 动画(共享) ===== */
+.river-svg { width: 100%; max-width: 680px; height: auto; }
+.river-path { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawRiver 3s ease-in-out forwards; }
+.river-glow { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawRiver 3s ease-in-out 0.3s forwards; filter: blur(1px); }
+@keyframes drawRiver { to { stroke-dashoffset: 0; } }
+.boat-dot { animation: boatFloat 5s ease-in-out infinite; }
+.boat-1 { animation-delay: 0s; } .boat-2 { animation-delay: 1.5s; } .boat-3 { animation-delay: 3s; }
+@keyframes boatFloat {
+  0% { transform: translate(0px, 0px); opacity: 0.3; }
+  25% { transform: translate(180px, -20px); opacity: 1; }
+  50% { transform: translate(360px, 5px); opacity: 1; }
+  75% { transform: translate(540px, -15px); opacity: 0.8; }
+  100% { transform: translate(720px, 0px); opacity: 0.2; }
+}
+
+/* ===== CTA 路线卡片(共享) ===== */
+.route-card-new {
+  background: #fff; border: 1px solid #e0f2fe; border-radius: 20px;
+  padding: 28px 24px 24px; cursor: pointer; transition: all 0.35s ease;
+  box-shadow: 0 2px 12px rgba(14,165,233,0.06); display: flex; flex-direction: column; min-height: 320px;
+}
+.route-card-new:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(14,165,233,0.15); border-color: #7dd3fc; }
+.route-num { width: 44px; height: 44px; border-radius: 14px; color: #fff; font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.route-header { margin-bottom: 18px; }
+.route-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; color: #0284c7; background: #e0f2fe; margin-bottom: 8px; }
+.route-name { font-size: 19px; font-weight: 800; color: #0c4a6e; margin-bottom: 4px; }
+.route-sub { font-size: 13px; color: #64748b; line-height: 1.5; }
+.route-steps-preview { flex: 1; display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.step-dot-row { display: flex; align-items: center; gap: 10px; }
+.step-dot-mini { width: 8px; height: 8px; border-radius: 50%; background: #7dd3fc; flex-shrink: 0; }
+.step-text-mini { font-size: 12px; color: #64748b; line-height: 1.3; }
+.route-action { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #0ea5e9; padding-top: 14px; border-top: 1px solid #e0f2fe; transition: gap 0.3s; }
+.route-card-new:hover .route-action { gap: 10px; color: #0284c7; }
 </style>
