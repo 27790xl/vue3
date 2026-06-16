@@ -212,46 +212,64 @@ function goToSection(id) { const el = document.getElementById(id); if (el) el.sc
       </div>
     </section>
 
-    <!-- ===== 底部 CTA: 路线动画 ===== -->
+    <!-- ===== 底部 CTA: 一碗柳州三味人生 ===== -->
     <section class="max-w-7xl mx-auto px-5 md:px-8 py-12 mb-8">
-      <div class="rounded-3xl p-8 md:p-14 bg-gradient-to-br from-sky-50 via-white to-blue-50 border border-sky-100 shadow-lg shadow-sky-100/50">
-        <div class="text-center mb-10">
+      <div class="rounded-3xl p-8 md:p-14 bg-gradient-to-br from-amber-50 via-white to-orange-50 border border-amber-100 shadow-lg shadow-amber-100/60">
+
+        <div class="text-center mb-8">
           <h2 class="text-2xl md:text-4xl font-extrabold text-slate-800 mb-3">准备好你的味蕾了吗？</h2>
           <p class="text-slate-500 max-w-lg mx-auto text-base">一碗粉一座城，从舌尖开始读懂这座山水之城</p>
         </div>
-        <div class="flex justify-center mb-12 overflow-hidden">
-          <svg class="river-svg" viewBox="0 0 720 100" fill="none">
-            <path class="river-path" d="M10 50 C80 10, 150 90, 230 50 C310 10, 370 90, 450 50 C530 10, 590 90, 710 50" stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round" />
-            <path class="river-glow" d="M10 50 C80 10, 150 90, 230 50 C310 10, 370 90, 450 50 C530 10, 590 90, 710 50" stroke="#0ea5e9" stroke-width="2" fill="none" stroke-linecap="round" />
-            <circle class="boat-dot boat-1" cx="0" cy="50" r="6" fill="#0ea5e9" opacity="0.8" />
-            <circle class="boat-dot boat-2" cx="0" cy="50" r="5" fill="#38bdf8" opacity="0.6" />
-            <circle class="boat-dot boat-3" cx="0" cy="50" r="4" fill="#7dd3fc" opacity="0.5" />
-            <circle cx="130" cy="50" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
-            <text x="130" y="36" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">螺蛳粉</text>
-            <circle cx="330" cy="50" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
-            <text x="330" y="36" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">酸嘢小吃</text>
-            <circle cx="530" cy="50" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
-            <text x="530" y="36" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">油茶</text>
+
+        <!-- SVG 大碗蒸汽动画 -->
+        <div class="flex justify-center mb-12">
+          <svg class="steam-bowl-svg" viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 蒸汽 -->
+            <path class="steam steam-1" d="M170 80 C165 60, 175 40, 170 20" stroke="#d97706" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0" />
+            <path class="steam steam-2" d="M200 75 C205 55, 195 35, 200 15" stroke="#f59e0b" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0" />
+            <path class="steam steam-3" d="M230 80 C225 60, 235 40, 230 20" stroke="#fbbf24" stroke-width="2" fill="none" stroke-linecap="round" opacity="0" />
+            <!-- 碗身 -->
+            <ellipse cx="200" cy="120" rx="110" ry="14" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" />
+            <path d="M90 120 Q200 185 310 120" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round" />
+            <!-- 碗内螺蛳粉 -->
+            <ellipse cx="200" cy="120" rx="100" ry="10" fill="#fff7ed" />
+            <!-- 配料点 -->
+            <circle cx="170" cy="118" r="3" fill="#dc2626" opacity="0.7" />
+            <circle cx="185" cy="115" r="2.5" fill="#16a34a" opacity="0.7" />
+            <circle cx="200" cy="119" r="2" fill="#d97706" opacity="0.7" />
+            <circle cx="215" cy="116" r="3" fill="#dc2626" opacity="0.6" />
+            <circle cx="230" cy="118" r="2.5" fill="#16a34a" opacity="0.7" />
+            <!-- 筷子 -->
+            <line x1="260" y1="90" x2="180" y2="110" stroke="#78350f" stroke-width="3" stroke-linecap="round" />
+            <line x1="270" y1="100" x2="190" y2="120" stroke="#78350f" stroke-width="3" stroke-linecap="round" />
+            <!-- 文字 -->
+            <text x="200" y="152" text-anchor="middle" font-size="18" font-weight="800" fill="#92400e">柳州·一碗粉</text>
           </svg>
         </div>
+
+        <!-- 3列路线卡片(暖色调) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div v-for="(card, ci) in foodRouteCards" :key="card.title"
-            class="animate__animated animate__fadeInUp route-card-new"
+            class="animate__animated animate__fadeInUp food-cta-card"
             :style="{ animationDelay: ci * 0.2 + 's' }" @click="goToSection(card.target)">
-            <div class="route-num" :style="{ background: card.gradient }">{{ card.emoji }}</div>
-            <div class="route-header">
-              <span class="route-badge">{{ card.tag }}</span>
-              <h4 class="route-name">{{ card.title }}</h4>
-              <p class="route-sub">{{ card.desc }}</p>
+            <div class="cta-card-emoji">{{ card.emoji }}</div>
+            <div class="cta-card-header">
+              <span class="cta-card-badge">{{ card.tag }}</span>
+              <h4 class="cta-card-name">{{ card.title }}</h4>
+              <p class="cta-card-sub">{{ card.desc }}</p>
             </div>
-            <div class="route-steps-preview">
-              <div v-for="(s, si) in card.steps" :key="si" class="step-dot-row">
-                <div class="step-dot-mini" /><span class="step-text-mini">{{ s }}</span>
+            <div class="cta-card-steps">
+              <div v-for="(s, si) in card.steps" :key="si" class="cta-step-row">
+                <div class="cta-step-dot" />{{ s }}
               </div>
             </div>
-            <div class="route-action">开始探索 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+            <div class="cta-card-action">
+              开始探索
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
           </div>
         </div>
+
       </div>
     </section>
 
@@ -340,26 +358,42 @@ function goToSection(id) { const el = document.getElementById(id); if (el) el.sc
 .fade-enter-active, .fade-leave-active { transition: opacity 0.3s; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 
-/* ===== SVG 动画 + CTA 卡片 ===== */
-.river-svg { width: 100%; max-width: 680px; height: auto; }
-.river-path { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawRiver 3s ease-in-out forwards; }
-.river-glow { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawRiver 3s ease-in-out 0.3s forwards; filter: blur(1px); }
-@keyframes drawRiver { to { stroke-dashoffset: 0; } }
-.boat-dot { animation: boatFloat 5s ease-in-out infinite; }
-.boat-1 { animation-delay: 0s; } .boat-2 { animation-delay: 1.5s; } .boat-3 { animation-delay: 3s; }
-@keyframes boatFloat {
-  0% { transform: translate(0px,0px); opacity:.3; } 25% { transform: translate(180px,-20px); opacity:1; }
-  50% { transform: translate(360px,5px); opacity:1; } 75% { transform: translate(540px,-15px); opacity:.8; }
-  100% { transform: translate(720px,0px); opacity:.2; }
+/* ===== 大碗蒸汽动画 ===== */
+.steam-bowl-svg { width: 100%; max-width: 360px; height: auto; }
+
+/* 蒸汽上升+消散 */
+.steam { animation: steamRise 2.8s ease-out infinite; }
+.steam-1 { animation-delay: 0s; }
+.steam-2 { animation-delay: 0.9s; }
+.steam-3 { animation-delay: 1.8s; }
+@keyframes steamRise {
+  0%   { opacity: 0; stroke-dashoffset: 50; stroke-dasharray: 50; }
+  30%  { opacity: 0.5; }
+  60%  { opacity: 0.3; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: 0; }
 }
-.route-card-new { background:#fff; border:1px solid #e0f2fe; border-radius:20px; padding:28px 24px 24px; cursor:pointer; transition:all .35s; box-shadow:0 2px 12px rgba(14,165,233,.06); display:flex; flex-direction:column; min-height:320px; }
-.route-card-new:hover { transform:translateY(-6px); box-shadow:0 12px 32px rgba(14,165,233,.15); border-color:#7dd3fc; }
-.route-num { width:44px; height:44px; border-radius:14px; color:#fff; font-size:22px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-bottom:16px; }
-.route-header { margin-bottom:18px; } .route-badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; color:#0284c7; background:#e0f2fe; margin-bottom:8px; }
-.route-name { font-size:19px; font-weight:800; color:#0c4a6e; margin-bottom:4px; } .route-sub { font-size:13px; color:#64748b; line-height:1.5; }
-.route-steps-preview { flex:1; display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
-.step-dot-row { display:flex; align-items:center; gap:10px; } .step-dot-mini { width:8px; height:8px; border-radius:50%; background:#7dd3fc; flex-shrink:0; }
-.step-text-mini { font-size:12px; color:#64748b; line-height:1.3; }
-.route-action { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:#0ea5e9; padding-top:14px; border-top:1px solid #e0f2fe; transition:gap .3s; }
-.route-card-new:hover .route-action { gap:10px; color:#0284c7; }
+
+/* ===== CTA 卡片(暖色调) ===== */
+.food-cta-card {
+  background: #fff; border: 1px solid #fef3c7; border-radius: 20px;
+  padding: 28px 24px 24px; cursor: pointer; transition: all .35s;
+  box-shadow: 0 2px 12px rgba(245,158,11,0.06); display: flex; flex-direction: column; min-height: 320px;
+}
+.food-cta-card:hover {
+  transform: translateY(-6px) rotate(0.5deg);
+  box-shadow: 0 12px 32px rgba(245,158,11,0.15); border-color: #fbbf24;
+}
+.cta-card-emoji {
+  width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+  font-size: 28px; margin-bottom: 16px; background: linear-gradient(135deg, #fef3c7, #fde68a);
+}
+.cta-card-header { margin-bottom: 18px; }
+.cta-card-badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; color:#b45309; background:#fef3c7; margin-bottom:8px; }
+.cta-card-name { font-size:19px; font-weight:800; color:#78350f; margin-bottom:4px; }
+.cta-card-sub { font-size:13px; color:#64748b; line-height:1.5; }
+.cta-card-steps { flex:1; display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
+.cta-step-row { display:flex; align-items:center; gap:10px; font-size:12px; color:#64748b; line-height:1.3; }
+.cta-step-dot { width:8px; height:8px; border-radius:50%; background:#f59e0b; flex-shrink:0; }
+.cta-card-action { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:#d97706; padding-top:14px; border-top:1px solid #fef3c7; transition:gap .3s; }
+.food-cta-card:hover .cta-card-action { gap:10px; color:#b45309; }
 </style>
