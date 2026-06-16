@@ -81,7 +81,7 @@ function openDetail(food) {
 </script>
 
 <template>
-  <div class="food-page">
+  <div class="food-page pt-14 md:pt-16">
     <!-- ===== 顶部 Banner ===== -->
     <section
       class="relative flex items-center justify-center overflow-hidden"

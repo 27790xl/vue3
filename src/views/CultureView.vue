@@ -96,7 +96,7 @@ function openDetail(item) {
 </script>
 
 <template>
-  <div class="culture-page">
+  <div class="culture-page pt-14 md:pt-16">
     <!-- ===== 顶部 Banner ===== -->
     <section
       class="relative flex items-center justify-center overflow-hidden"

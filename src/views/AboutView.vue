@@ -86,7 +86,7 @@ function handleSubmit() {
 </script>
 
 <template>
-  <div class="min-h-screen">
+  <div class="min-h-screen pt-14 md:pt-16">
     <!-- 顶部 Banner -->
     <section class="bg-gradient-to-br from-slate-800 via-blue-900 to-slate-900 text-white">
       <div class="max-w-7xl mx-auto px-5 md:px-8 py-20">

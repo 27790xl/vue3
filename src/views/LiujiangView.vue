@@ -93,7 +93,7 @@ const schedule = [
 </script>
 
 <template>
-  <div class="liujiang-page">
+  <div class="liujiang-page pt-14 md:pt-16">
     <!-- ===== 顶部 Banner ===== -->
     <section
       class="relative flex items-center justify-center overflow-hidden"
