@@ -2,6 +2,12 @@
 import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import logoImg from '@/assets/logo/liu-logo.jpg'
+import iconHome from '@/assets/icons/home.png'
+import iconLiujiang from '@/assets/icons/liujiang.png'
+import iconFood from '@/assets/icons/food.png'
+import iconCulture from '@/assets/icons/culture.png'
+import iconCity from '@/assets/icons/city.png'
+import iconAbout from '@/assets/icons/about.png'
 import DrawerNotifications from '@/components/DrawerNotifications.vue'
 import DrawerUser from '@/components/DrawerUser.vue'
 
@@ -9,12 +15,12 @@ const route = useRoute()
 const router = useRouter()
 
 const navItems = [
-  { name: '首页', path: '/landscapes' },
-  { name: '柳江', path: '/liujiang' },
-  { name: '美食', path: '/food' },
-  { name: '文化', path: '/culture' },
-  { name: '魅力', path: '/city' },
-  { name: '关于', path: '/about' },
+  { name: '首页', path: '/landscapes', icon: iconHome },
+  { name: '柳江', path: '/liujiang',   icon: iconLiujiang },
+  { name: '美食', path: '/food',       icon: iconFood },
+  { name: '文化', path: '/culture',    icon: iconCulture },
+  { name: '魅力', path: '/city',       icon: iconCity },
+  { name: '关于', path: '/about',      icon: iconAbout },
 ]
 
 const activeIndex = ref(0)
@@ -51,11 +57,12 @@ function navigate(index) {
       <ul class="hidden md:flex items-center justify-center flex-1 gap-0.5">
         <li v-for="(item, index) in navItems" :key="item.name">
           <a :href="item.path"
-            class="relative inline-flex items-center px-3 lg:px-4 py-2 rounded-full text-[13px] font-medium
+            class="relative inline-flex items-center gap-1.5 px-3 lg:px-4 py-2 rounded-full text-[13px] font-medium
                    text-gray-500 hover:text-sky-400 hover:bg-sky-400/8 transition-all duration-200"
             :class="{ '!text-sky-400 !font-semibold': activeIndex === index }"
             @click.prevent="navigate(index)"
           >
+            <img :src="item.icon" alt="" class="w-4 h-4 opacity-60" :class="{ '!opacity-100': activeIndex === index }" />
             {{ item.name }}
             <span v-if="activeIndex === index"
               class="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-4 h-0.5 rounded-sm
