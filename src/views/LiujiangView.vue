@@ -130,7 +130,7 @@ function openRouteCard(route) {
     <!-- ===== 顶部 Banner ===== -->
     <section
       class="relative flex items-center justify-center overflow-hidden"
-      :style="{ backgroundImage: `url(${imgNight})`, backgroundSize: 'cover', backgroundPosition: 'center', minHeight: '420px' }"
+      :style="{ backgroundImage: `url(${imgNight})`, backgroundSize: 'cover', backgroundPosition: 'center 65%', minHeight: '420px' }"
     >
       <div class="absolute inset-0 bg-gradient-to-b from-sky-900/40 via-sky-900/30 to-sky-900/60" />
       <!-- 装饰圆 -->
