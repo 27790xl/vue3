@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import CardModal from '@/components/CardModal.vue'
 import CardRouteModal from '@/components/CardRouteModal.vue'
+import 'animate.css'
 import imgPanorama from '@/assets/images/lj-panorama.jpg'
 import imgNight from '@/assets/images/lj-night.jpg'
 import imgPanlongshan from '@/assets/images/lj-panlongshan.jpg'
@@ -275,42 +276,88 @@ function openRouteCard(route) {
       </div>
     </section>
 
-    <!-- ===== 底部 CTA: 路线小卡片 ===== -->
+    <!-- ===== 底部 CTA: 柳江路线动画演示 ===== -->
     <section class="max-w-7xl mx-auto px-5 md:px-8 py-12 mb-8">
-      <div
-        class="rounded-3xl p-8 md:p-14"
-        style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0ea5e9 100%);"
-      >
+      <div class="rounded-3xl p-8 md:p-14 bg-gradient-to-br from-sky-50 via-white to-blue-50 border border-sky-100 shadow-lg shadow-sky-100/50">
+
+        <!-- 标题 -->
         <div class="text-center mb-10">
-          <h2 class="text-2xl md:text-4xl font-extrabold text-white mb-3">
+          <h2 class="text-2xl md:text-4xl font-extrabold text-slate-800 mb-3">
             准备好了吗？百里柳江正等着你
           </h2>
-          <p class="text-sky-100/80 max-w-lg mx-auto text-base">
-            点击下方卡片，查看详细游玩路线
+          <p class="text-slate-500 max-w-lg mx-auto text-base">
+            三条经典路线，带你领略柳江最美风景
           </p>
         </div>
 
-        <!-- 3列路线卡片 -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <!-- SVG 河流路线动画 -->
+        <div class="flex justify-center mb-12 overflow-hidden">
+          <svg class="river-svg" viewBox="0 0 720 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- 河流路径 -->
+            <path class="river-path"
+              d="M10 60 C60 20, 100 100, 150 60 C200 20, 240 100, 290 60 C340 20, 380 100, 430 60 C480 20, 520 100, 570 60 C620 20, 660 100, 710 60"
+              stroke="#7dd3fc" stroke-width="3" fill="none" stroke-linecap="round"
+            />
+            <!-- 发光路径 -->
+            <path class="river-glow"
+              d="M10 60 C60 20, 100 100, 150 60 C200 20, 240 100, 290 60 C340 20, 380 100, 430 60 C480 20, 520 100, 570 60 C620 20, 660 100, 710 60"
+              stroke="#0ea5e9" stroke-width="2" fill="none" stroke-linecap="round"
+            />
+            <!-- 动画船/圆点 -->
+            <circle class="boat-dot boat-1" cx="0" cy="60" r="6" fill="#0ea5e9" opacity="0.8" />
+            <circle class="boat-dot boat-2" cx="0" cy="60" r="5" fill="#38bdf8" opacity="0.6" />
+            <circle class="boat-dot boat-3" cx="0" cy="60" r="4" fill="#7dd3fc" opacity="0.5" />
+
+            <!-- 地标圆点 -->
+            <circle cx="150" cy="60" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
+            <text x="150" y="48" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">起点·东堤</text>
+
+            <circle cx="290" cy="60" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
+            <text x="290" y="48" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">蟠龙山</text>
+
+            <circle cx="430" cy="60" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
+            <text x="430" y="48" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">窑埠古镇</text>
+
+            <circle cx="570" cy="60" r="5" fill="#fff" stroke="#0ea5e9" stroke-width="2.5" />
+            <text x="570" y="48" text-anchor="middle" font-size="11" fill="#475569" font-weight="600">文慧桥</text>
+          </svg>
+        </div>
+
+        <!-- 3列路线步骤卡 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div
-            v-for="r in routeCards"
+            v-for="(r, ri) in routeCards"
             :key="r.title"
-            class="route-card cursor-pointer"
-            :style="{ background: r.gradient }"
+            class="animate__animated animate__fadeInUp route-card-new"
+            :style="{ animationDelay: ri * 0.2 + 's' }"
             @click="openRouteCard(r)"
           >
-            <div class="route-card-overlay" />
-            <span class="route-card-tag">{{ r.tag }}</span>
-            <div class="route-card-body">
-              <h4 class="route-card-title">{{ r.title }}</h4>
-              <p class="route-card-desc">{{ r.desc }}</p>
+            <!-- 路线编号 -->
+            <div class="route-num" :style="{ background: r.gradient }">0{{ ri + 1 }}</div>
+
+            <!-- 标题 -->
+            <div class="route-header">
+              <span class="route-badge">{{ r.tag }}</span>
+              <h4 class="route-name">{{ r.title }}</h4>
+              <p class="route-sub">{{ r.desc }}</p>
             </div>
-            <div class="route-card-footer">
-              查看详情
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+
+            <!-- 步骤预览 -->
+            <div class="route-steps-preview">
+              <div v-for="(s, si) in r.steps" :key="si" class="step-dot-row">
+                <div class="step-dot-mini" />
+                <span class="step-text-mini">{{ s.text.length > 16 ? s.text.slice(0, 16) + '…' : s.text }}</span>
+              </div>
+            </div>
+
+            <!-- 底部动作 -->
+            <div class="route-action">
+              查看完整路线
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </div>
         </div>
+
       </div>
     </section>
 
@@ -453,72 +500,137 @@ function openRouteCard(route) {
   color: #fff;
 }
 
-/* ===== CTA 路线卡片 ===== */
-.route-card {
-  position: relative;
-  height: 220px;
-  border-radius: 18px;
-  padding: 24px 20px 20px;
-  color: #fff;
+/* ===== SVG 河流路线动画 ===== */
+.river-svg {
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+}
+
+.river-path {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: drawRiver 3s ease-in-out forwards;
+}
+
+.river-glow {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: drawRiver 3s ease-in-out 0.3s forwards;
+  filter: blur(1px);
+}
+
+@keyframes drawRiver {
+  to { stroke-dashoffset: 0; }
+}
+
+/* 船/圆点浮动动画 */
+.boat-dot { animation: boatFloat 5s ease-in-out infinite; }
+.boat-1 { animation-delay: 0s; }
+.boat-2 { animation-delay: 1.5s; }
+.boat-3 { animation-delay: 3s; }
+
+@keyframes boatFloat {
+  0%   { transform: translate(0px, 0px); opacity: 0.3; }
+  25%  { transform: translate(180px, -20px); opacity: 1; }
+  50%  { transform: translate(360px, 5px); opacity: 1; }
+  75%  { transform: translate(540px, -15px); opacity: 0.8; }
+  100% { transform: translate(720px, 0px); opacity: 0.2; }
+}
+
+/* ===== 新路线卡片(浅色) ===== */
+.route-card-new {
+  background: #fff;
+  border: 1px solid #e0f2fe;
+  border-radius: 20px;
+  padding: 28px 24px 24px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  box-shadow: 0 2px 12px rgba(14, 165, 233, 0.06);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  min-height: 320px;
 }
-.route-card:hover {
+.route-card-new:hover {
   transform: translateY(-6px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 32px rgba(14, 165, 233, 0.15);
+  border-color: #7dd3fc;
 }
 
-.route-card-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.45) 100%);
-  pointer-events: none;
+.route-num {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
 }
 
-.route-card-tag {
-  position: relative;
-  z-index: 2;
-  align-self: flex-start;
+.route-header { margin-bottom: 18px; }
+.route-badge {
+  display: inline-block;
   padding: 3px 10px;
   border-radius: 20px;
   font-size: 11px;
   font-weight: 700;
-  color: #fff;
-  background: rgba(255,255,255,0.22);
-  backdrop-filter: blur(4px);
+  color: #0284c7;
+  background: #e0f2fe;
+  margin-bottom: 8px;
 }
-
-.route-card-body {
-  position: relative;
-  z-index: 2;
-}
-.route-card-title {
-  font-size: 20px;
+.route-name {
+  font-size: 19px;
   font-weight: 800;
+  color: #0c4a6e;
   margin-bottom: 4px;
 }
-.route-card-desc {
+.route-sub {
   font-size: 13px;
-  color: rgba(255,255,255,0.85);
+  color: #64748b;
+  line-height: 1.5;
 }
 
-.route-card-footer {
-  position: relative;
-  z-index: 2;
+.route-steps-preview {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.step-dot-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.step-dot-mini {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #7dd3fc;
+  flex-shrink: 0;
+}
+.step-text-mini {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+.route-action {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  font-weight: 600;
-  color: rgba(255,255,255,0.7);
-  align-self: flex-end;
+  font-weight: 700;
+  color: #0ea5e9;
+  padding-top: 14px;
+  border-top: 1px solid #e0f2fe;
   transition: gap 0.3s;
 }
-.route-card:hover .route-card-footer {
+.route-card-new:hover .route-action {
   gap: 10px;
-  color: #fff;
+  color: #0284c7;
 }
 </style>
