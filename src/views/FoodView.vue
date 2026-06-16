@@ -21,6 +21,12 @@ import imgMapQingyun from '@/assets/images/food-map-qingyun.png'
 const showModal = ref(false)
 const currentFood = ref({})
 
+/* ===== 图片预览 ===== */
+const previewImage = ref('')
+const showPreview = ref(false)
+function openPreview(img) { previewImage.value = img; showPreview.value = true }
+function closePreview() { showPreview.value = false }
+
 /* ===== 必吃榜单 ===== */
 const mustEat = [
   {
@@ -186,21 +192,23 @@ function goToSection(id) { const el = document.getElementById(id); if (el) el.sc
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div class="map-card">
-          <div class="map-img">
+          <div class="map-img cursor-pointer" @click="openPreview(imgMapQingyun)">
             <img :src="imgMapQingyun" alt="青云民生市场" class="w-full h-full object-contain bg-white" />
           </div>
           <div class="map-body">
             <h3 class="map-title">青云民生市场</h3>
             <p class="map-desc">柳州最local的早市美食聚集地，从清晨到午后，米粉、豆浆油条、酸嘢摊位林立，是体验柳州烟火气的第一站。</p>
+            <button class="map-zoom-btn" @click="openPreview(imgMapQingyun)">🔍 查看大图</button>
           </div>
         </div>
         <div class="map-card">
-          <div class="map-img">
+          <div class="map-img cursor-pointer" @click="openPreview(imgMapWuxing)">
             <img :src="imgMapWuxing" alt="五星美食街" class="w-full h-full object-contain bg-white" />
           </div>
           <div class="map-body">
             <h3 class="map-title">五星美食街</h3>
             <p class="map-desc">柳州市中心的美食心脏，螺蛳粉老字号、夜市大排档、网红甜品店汇聚一街，从白天吃到深夜。</p>
+            <button class="map-zoom-btn" @click="openPreview(imgMapWuxing)">🔍 查看大图</button>
           </div>
         </div>
       </div>
@@ -251,6 +259,18 @@ function goToSection(id) { const el = document.getElementById(id); if (el) el.sc
 
     <CardModal v-model="showModal" :gradient="currentFood.gradient" :title="currentFood.title" :desc="currentFood.desc" :detail="currentFood.detail" :tag="currentFood.tag" :rating="currentFood.rating" />
     <el-backtop :right="24" :bottom="40" />
+
+    <!-- ===== 图片预览弹窗 ===== -->
+    <Teleport to="body">
+      <transition name="fade">
+        <div v-if="showPreview" class="img-preview-overlay" @click.self="closePreview">
+          <button class="img-preview-close" @click="closePreview" aria-label="关闭">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+          <img :src="previewImage" alt="预览" class="img-preview-content" />
+        </div>
+      </transition>
+    </Teleport>
   </div>
 </template>
 
@@ -293,11 +313,36 @@ function goToSection(id) { const el = document.getElementById(id); if (el) el.sc
 /* ===== 地图卡片 ===== */
 .map-card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; transition: all 0.3s; }
 .map-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
-.map-img { height: 220px; background: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.map-img { height: 280px; background: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 16px; }
 .map-img img { max-height: 100%; max-width: 100%; }
 .map-body { padding: 16px 20px 20px; }
 .map-title { font-size: 18px; font-weight: 700; color: #0c4a6e; margin-bottom: 6px; }
-.map-desc { font-size: 13px; color: #64748b; line-height: 1.6; }
+.map-desc { font-size: 13px; color: #64748b; line-height: 1.6; margin-bottom: 10px; }
+.map-zoom-btn { display: inline-flex; align-items: center; gap: 4px; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; color: #0284c7; background: #e0f2fe; border: none; cursor: pointer; transition: all 0.2s; }
+.map-zoom-btn:hover { background: #bae6fd; color: #0c4a6e; }
+
+/* ===== 图片预览弹窗 ===== */
+.img-preview-overlay {
+  position: fixed; inset: 0; z-index: 99999;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 40px;
+}
+.img-preview-close {
+  position: absolute; top: 20px; right: 20px; z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%; border: none;
+  background: rgba(255,255,255,0.12); backdrop-filter: blur(4px);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.img-preview-close:hover { background: rgba(255,255,255,0.22); }
+.img-preview-content {
+  max-width: 90vw; max-height: 85vh; border-radius: 12px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.4); object-fit: contain;
+}
+
+.fade-enter-active, .fade-leave-active { transition: opacity 0.3s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
 
 /* ===== SVG 动画 + CTA 卡片 ===== */
 .river-svg { width: 100%; max-width: 680px; height: auto; }
