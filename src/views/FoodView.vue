@@ -58,24 +58,22 @@ const snacks = [
 
 /* ===== CTA 路线卡片 ===== */
 const foodRouteCards = [
-  {
-    emoji: '🍜', title: '嗦粉之旅', desc: '从螺蛳粉开始，解锁柳州味道',
-    tag: '必吃', gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)',
-    target: 'food-main',
-    steps: ['五星街老字号螺蛳粉', '聚宝/秋菊经典打卡', '西环肥仔深夜排队', '配冰镇豆奶解辣', '打包酸嘢继续战斗'],
-  },
-  {
-    emoji: '🥢', title: '小吃巡礼', desc: '街头巷尾，每一口都是惊喜',
-    tag: '地道', gradient: 'linear-gradient(135deg, #075985, #0284c7)',
-    target: 'food-main',
-    steps: ['青云市场早餐巡礼', '融安滤粉现做现吃', '酸嘢摊芒果萝卜双拼', '三江油茶配米花', '窑埠古镇夜市扫街'],
-  },
-  {
-    emoji: '🌙', title: '宵夜江湖', desc: '入夜后的柳州，烟火气最浓',
-    tag: '夜生活', gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)',
-    target: 'food-main',
-    steps: ['鸭脚煲配螺蛳汤', '烤鱼摊江湖菜', '五星街夜市大排档', '冰花甜品收官', '窑埠古镇酒吧街'],
-  },
+  { emoji: '🍜', title: '嗦粉之旅', desc: '从螺蛳粉开始，解锁柳州味道', tag: '必吃', gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)', target: 'food-main',
+    steps: ['五星街老字号螺蛳粉', '聚宝/秋菊经典打卡', '西环肥仔深夜排队', '配冰镇豆奶解辣', '打包酸嘢继续战斗'] },
+  { emoji: '🥢', title: '小吃巡礼', desc: '街头巷尾，每一口都是惊喜', tag: '地道', gradient: 'linear-gradient(135deg, #075985, #0284c7)', target: 'food-main',
+    steps: ['青云市场早餐巡礼', '融安滤粉现做现吃', '酸嘢摊芒果萝卜双拼', '三江油茶配米花', '窑埠古镇夜市扫街'] },
+  { emoji: '🌙', title: '宵夜江湖', desc: '入夜后的柳州，烟火气最浓', tag: '夜生活', gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)', target: 'food-main',
+    steps: ['鸭脚煲配螺蛳汤', '烤鱼摊江湖菜', '五星街夜市大排档', '冰花甜品收官', '窑埠古镇酒吧街'] },
+]
+
+/* ===== 美食时间线数据 ===== */
+const foodTimeline = [
+  { name: '螺蛳粉', cat: '非遗美食' },
+  { name: '酸嘢', cat: '街头小吃' },
+  { name: '滤粉', cat: '融安特色' },
+  { name: '油茶', cat: '三江风味' },
+  { name: '牛杂', cat: '宵夜之王' },
+  { name: '豆花', cat: '甜蜜收官' },
 ]
 
 function openDetail(food) { currentFood.value = food; showModal.value = true }
@@ -247,25 +245,27 @@ function goToSection(id) { const el = document.getElementById(id); if (el) el.sc
           </svg>
         </div>
 
-        <!-- 3列路线卡片(暖色调) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div v-for="(card, ci) in foodRouteCards" :key="card.title"
-            class="animate__animated animate__fadeInUp food-cta-card"
-            :style="{ animationDelay: ci * 0.2 + 's' }" @click="goToSection(card.target)">
-            <div class="cta-card-emoji">{{ card.emoji }}</div>
-            <div class="cta-card-header">
-              <span class="cta-card-badge">{{ card.tag }}</span>
-              <h4 class="cta-card-name">{{ card.title }}</h4>
-              <p class="cta-card-sub">{{ card.desc }}</p>
-            </div>
-            <div class="cta-card-steps">
-              <div v-for="(s, si) in card.steps" :key="si" class="cta-step-row">
-                <div class="cta-step-dot" />{{ s }}
+        <!-- 美食时间线 -->
+        <div class="food-timeline-wrapper">
+          <div class="food-timeline-track">
+            <div v-for="(item, i) in foodTimeline" :key="item.name" class="food-timeline-item">
+              <!-- 上方食物名 -->
+              <div class="tl-food-name" :class="i % 2 === 0 ? 'tl-above' : 'tl-below'">
+                <span class="tl-food-text">{{ item.name }}</span>
+                <span class="tl-food-cat">{{ item.cat }}</span>
               </div>
-            </div>
-            <div class="cta-card-action">
-              开始探索
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <!-- 圆点+连接线 -->
+              <div class="tl-node-wrap">
+                <div class="tl-dot" />
+                <div class="tl-arrow" v-if="i < foodTimeline.length - 1">
+                  <svg width="24" height="12" viewBox="0 0 24 12"><path d="M0 6h18M14 2l4 4-4 4" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </div>
+              <!-- 下方食物名 -->
+              <div class="tl-food-name" :class="i % 2 === 0 ? 'tl-below' : 'tl-above'">
+                <span class="tl-food-text">{{ item.name }}</span>
+                <span class="tl-food-cat">{{ item.cat }}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -373,27 +373,53 @@ function goToSection(id) { const el = document.getElementById(id); if (el) el.sc
   100% { opacity: 0; stroke-dashoffset: 0; }
 }
 
-/* ===== CTA 卡片(暖色调) ===== */
-.food-cta-card {
-  background: #fff; border: 1px solid #fef3c7; border-radius: 20px;
-  padding: 28px 24px 24px; cursor: pointer; transition: all .35s;
-  box-shadow: 0 2px 12px rgba(245,158,11,0.06); display: flex; flex-direction: column; min-height: 320px;
+/* ===== 美食时间线 ===== */
+.food-timeline-wrapper {
+  overflow-x: auto; padding-bottom: 12px;
+  scrollbar-width: thin; scrollbar-color: #fde68a transparent;
 }
-.food-cta-card:hover {
-  transform: translateY(-6px) rotate(0.5deg);
-  box-shadow: 0 12px 32px rgba(245,158,11,0.15); border-color: #fbbf24;
+.food-timeline-wrapper::-webkit-scrollbar { height: 4px; }
+.food-timeline-wrapper::-webkit-scrollbar-thumb { background: #fde68a; border-radius: 4px; }
+
+.food-timeline-track {
+  display: flex; align-items: stretch; gap: 0;
+  min-width: max-content; padding: 20px 16px 40px;
 }
-.cta-card-emoji {
-  width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-  font-size: 28px; margin-bottom: 16px; background: linear-gradient(135deg, #fef3c7, #fde68a);
+
+.food-timeline-item {
+  display: flex; flex-direction: column; align-items: center;
+  position: relative; min-width: 120px;
 }
-.cta-card-header { margin-bottom: 18px; }
-.cta-card-badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; color:#b45309; background:#fef3c7; margin-bottom:8px; }
-.cta-card-name { font-size:19px; font-weight:800; color:#78350f; margin-bottom:4px; }
-.cta-card-sub { font-size:13px; color:#64748b; line-height:1.5; }
-.cta-card-steps { flex:1; display:flex; flex-direction:column; gap:10px; margin-bottom:18px; }
-.cta-step-row { display:flex; align-items:center; gap:10px; font-size:12px; color:#64748b; line-height:1.3; }
-.cta-step-dot { width:8px; height:8px; border-radius:50%; background:#f59e0b; flex-shrink:0; }
-.cta-card-action { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:#d97706; padding-top:14px; border-top:1px solid #fef3c7; transition:gap .3s; }
-.food-cta-card:hover .cta-card-action { gap:10px; color:#b45309; }
+
+/* 食物名(上方/下方交替) */
+.tl-food-name {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  min-height: 48px; justify-content: flex-end; padding-bottom: 12px;
+}
+.tl-food-name.tl-below {
+  justify-content: flex-start; padding-bottom: 0; padding-top: 12px;
+  order: 3;
+}
+.tl-food-name.tl-above { order: 1; }
+
+.tl-food-text {
+  font-size: 16px; font-weight: 800; color: #78350f; white-space: nowrap;
+}
+.tl-food-cat {
+  font-size: 11px; color: #b45309; background: #fef3c7;
+  padding: 2px 10px; border-radius: 12px; font-weight: 600; white-space: nowrap;
+}
+
+/* 圆点+箭头(中行) */
+.tl-node-wrap {
+  display: flex; align-items: center; order: 2;
+}
+.tl-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #f59e0b; border: 3px solid #fef3c7;
+  box-shadow: 0 0 0 3px rgba(245,158,11,0.2); flex-shrink: 0;
+}
+.tl-arrow {
+  display: flex; align-items: center; margin: 0 4px;
+}
 </style>
