@@ -1,95 +1,127 @@
 <script setup>
 import { ref } from 'vue'
 import CardModal from '@/components/CardModal.vue'
+import CardRouteModal from '@/components/CardRouteModal.vue'
+import imgPanorama from '@/assets/images/lj-panorama.jpg'
+import imgPanlongshan from '@/assets/images/lj-panlongshan.jpg'
+import imgWenmiao from '@/assets/images/lj-wenmiao.jpg'
+import imgYaobu from '@/assets/images/lj-yaobu.jpg'
+import imgWenhuiqiao from '@/assets/images/lj-wenhuiqiao.jpg'
+import imgBaishaqiao from '@/assets/images/lj-baishaqiao.jpg'
+import imgGongjiao from '@/assets/images/lj-gongjiao.jpg'
+import imgFenghuangling from '@/assets/images/lj-fenghuangling.jpg'
+import imgGuangya from '@/assets/images/lj-guangya.jpg'
 
 const showModal = ref(false)
-const currentSpot = ref({
-  gradient: '',
-  title: '',
-  desc: '',
-  detail: '',
-  tag: '',
-  rating: 0,
-})
+const currentSpot = ref({})
 
 const spots = [
   {
-    gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)',
-    title: '蟠龙山瀑布群',
+    image: imgPanlongshan, title: '蟠龙山瀑布群',
     desc: '世界最大人工瀑布群，高约30米宽约200米',
     detail: '世界最大人工瀑布群，高约30米、宽约200米，气势磅礴。夜幕降临后，七彩灯光映照水幕，瀑布如银河坠落人间，是柳江夜景最震撼的视觉盛宴。漫步江边，水雾扑面，涛声如雷，令人心旷神怡。',
-    tag: '自然奇观',
-    rating: 4.9,
+    tag: '自然奇观', gradient: 'linear-gradient(135deg, #0c4a6e, #0369a1)', rating: 4.9,
   },
   {
-    gradient: 'linear-gradient(135deg, #083344, #0891b2)',
-    title: '柳州文庙',
+    image: imgWenmiao, title: '柳州文庙',
     desc: '始建于唐贞观年间，祭祀孔子的圣殿',
     detail: '始建于唐贞观年间，背靠蟠龙山，面临柳江，是祭祀万世师表孔子的神圣殿堂。红墙黄瓦、飞檐斗拱，尽显中国古典建筑之美。每年春秋两季的祭孔大典庄严肃穆，吸引了无数文化爱好者前来观礼。',
-    tag: '历史人文',
-    rating: 4.7,
+    tag: '历史人文', gradient: 'linear-gradient(135deg, #083344, #0891b2)', rating: 4.7,
   },
   {
-    gradient: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)',
-    title: '窑埠古镇',
+    image: imgYaobu, title: '窑埠古镇',
     desc: '西汉起源的古老商埠，岭南建筑风格',
     detail: '起源于西汉时期，曾是柳江沿岸繁华的商埠码头。青石板路、骑楼建筑、岭南风格的马头墙，处处透着历史的沧桑。如今古镇焕发新生，酒吧、茶馆、手作店铺林立，成为年轻人最爱的夜游打卡地。',
-    tag: '古镇街区',
-    rating: 4.8,
+    tag: '古镇街区', gradient: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)', rating: 4.8,
   },
   {
-    gradient: 'linear-gradient(135deg, #1e3a5f, #0ea5e9)',
-    title: '文慧桥',
+    image: imgWenhuiqiao, title: '文慧桥',
     desc: '柳江上最美跨江大桥，夜景打卡地',
     detail: '横跨柳江的现代化大桥，流线型拱形结构优美灵动。每当华灯初上，桥身被金色灯光勾勒出迷人轮廓，倒影在江面摇曳生姿，是摄影师最爱的夜景取景点，被誉为柳江上最美的跨江大桥。',
-    tag: '城市地标',
-    rating: 4.6,
+    tag: '城市地标', gradient: 'linear-gradient(135deg, #1e3a5f, #0ea5e9)', rating: 4.6,
   },
   {
-    gradient: 'linear-gradient(135deg, #075985, #0284c7)',
-    title: '白沙大桥',
+    image: imgBaishaqiao, title: '白沙大桥',
     desc: '现代钢桁架桥，夜晚灯光秀绚丽夺目',
     detail: '现代钢桁架结构的过江通道，简洁有力却又不失优雅。入夜后，桥体上演精彩的灯光秀，色彩变幻如同流动的彩虹，与江面倒影交相辉映，成为柳江夜景的又一亮点，令人流连忘返。',
-    tag: '城市地标',
-    rating: 4.5,
+    tag: '城市地标', gradient: 'linear-gradient(135deg, #075985, #0284c7)', rating: 4.5,
   },
   {
-    gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)',
-    title: '柳江水上公交',
+    image: imgGongjiao, title: '柳江水上公交',
     desc: '3元船票体验"平民邮轮"，水上视角看柳州',
-    detail: '只需3元船票就能体验"平民邮轮"的独特乐趣。从水上视角饱览柳江两岸风光，蟠龙山、文庙、古镇、大桥尽收眼底。微风拂面，江水波光粼粼，是感受柳州城市魅力最惬意的方式。',
-    tag: '特色体验',
-    rating: 4.9,
+    detail: '只需3元船票就能体验"平民邮轮"的独特乐趣。从水上视角饱览柳江两岸风光，蟠龙山、文庙、古镇、大桥尽收眼底。水上公交共有2条线路，1号线全程约35分钟途经百里柳江最精华段，2号线约20分钟。每日7:00-17:30运营，每30分钟一班，微信支付宝均可扫码。',
+    tag: '特色体验', gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)', rating: 4.9,
   },
   {
-    gradient: 'linear-gradient(135deg, #155e75, #22d3ee)',
-    title: '凤凰岭大桥',
+    image: imgFenghuangling, title: '凤凰岭大桥',
     desc: '侗族鼓楼造型，紫荆花季最美的桥',
-    detail: '凤凰岭大桥是柳州最年轻也最具民族特色的大桥，主塔采用侗族鼓楼造型，五个桥塔高低错落，寓意"五谷丰登"。每年3-4月紫荆花季，大桥两侧粉白花海与鼓楼造型交相辉映，成为柳州最热门的拍照打卡地。夜间桥塔亮起暖黄灯光，倒映江面，宛如侗乡鼓楼在水中的倒影。',
-    tag: '城市地标',
-    rating: 4.7,
+    detail: '凤凰岭大桥是柳州最年轻也最具民族特色的大桥，主塔采用侗族鼓楼造型，五个桥塔高低错落，寓意"五谷丰登"。每年3-4月紫荆花季，大桥两侧粉白花海与鼓楼造型交相辉映，成为柳州最热门的拍照打卡地。',
+    tag: '城市地标', gradient: 'linear-gradient(135deg, #155e75, #22d3ee)', rating: 4.7,
   },
   {
-    gradient: 'linear-gradient(135deg, #164e63, #38bdf8)',
-    title: '广雅大桥',
+    image: imgGuangya, title: '广雅大桥',
     desc: '夜景灯光秀，与文慧桥遥相呼应',
     detail: '广雅大桥是连接柳州市中心与柳南片区的关键过江通道，斜拉索结构简洁有力。夜幕降临后，桥体上演多彩灯光秀，色彩随音乐节奏变换，与江面粼粼波光相映成趣。从文慧桥远眺广雅大桥，两座大桥的灯光秀遥相呼应，共同构成柳江夜景的双子地标。',
-    tag: '城市地标',
-    rating: 4.6,
+    tag: '城市地标', gradient: 'linear-gradient(135deg, #164e63, #38bdf8)', rating: 4.6,
   },
 ]
+
+/* ===== 水上公交 & 夜游时刻表(2026年最新数据) ===== */
+const schedule = [
+  { type: '日间水上公交', time: '7:00 — 17:30（每30分钟一班）', price: '¥3 / 人', duration: '约30~35 分钟', route: '1号线精华段', color: 'linear-gradient(135deg, #0ea5e9, #06b6d4)' },
+  { type: '柳江音乐喷泉', time: '20:00 / 21:00（每场15分钟）', price: '免费观看', duration: '约15 分钟', route: '江面升降浮式喷泉', color: 'linear-gradient(135deg, #7c3aed, #a855f7)' },
+  { type: '百里柳江夜游', time: '19:30 / 20:30（建议提前30分钟到场）', price: '约 ¥68 / 人', duration: '约60 分钟', route: '东堤码头→白沙大桥折返', color: 'linear-gradient(135deg, #f59e0b, #ea580c)' },
+]
+
+/* ===== CTA 路线卡片 ===== */
+const routeCards = [
+  {
+    title: '日间探索线', desc: '白天精华，一站式打卡柳江地标', tag: '推荐',
+    gradient: 'linear-gradient(135deg, #0c4a6e, #0ea5e9)',
+    steps: [
+      { time: '08:30', text: '马鞍山公园登顶·俯瞰柳州全景' },
+      { time: '10:00', text: '柳江水上公交 1号线·水上观景' },
+      { time: '12:00', text: '五星街·地道螺蛳粉午餐' },
+      { time: '14:00', text: '龙潭公园漫步·天然氧吧' },
+      { time: '17:00', text: '窑埠古镇·青砖黛瓦岭南风情' },
+    ],
+  },
+  {
+    title: '夜景精华线', desc: '夜游百里柳江，灯光璀璨', tag: '必玩',
+    gradient: 'linear-gradient(135deg, #075985, #0284c7)',
+    steps: [
+      { time: '18:30', text: '窑埠古镇·红灯笼亮起' },
+      { time: '19:30', text: '东堤码头登船·百里柳江夜游' },
+      { time: '20:00', text: '江面音乐喷泉·百米水柱灯光秀' },
+      { time: '20:40', text: '蟠龙山瀑布群·七彩灯光水幕' },
+      { time: '21:30', text: '文慧桥夜景·星河倒影打卡' },
+    ],
+  },
+  {
+    title: '水上公交线', desc: '3元船票，平民邮轮游柳江', tag: '省心',
+    gradient: 'linear-gradient(135deg, #0e7490, #06b6d4)',
+    steps: [
+      { time: '09:00', text: '南车渡码头·1号线上行出发' },
+      { time: '09:15', text: '金沙角·柳江\"心脏地带\"' },
+      { time: '09:25', text: '东门·古城墙遗址' },
+      { time: '09:35', text: '南车渡码头·返程下船' },
+      { time: '10:00', text: '步行至文庙·探访千年学府' },
+    ],
+  },
+]
+
+const routeModalVisible = ref(false)
+const currentRoute = ref(null)
 
 function openDetail(spot) {
   currentSpot.value = spot
   showModal.value = true
 }
 
-/* ===== 水上公交/夜游时刻表 ===== */
-const schedule = [
-  { type: '日间班', time: '09:00 / 11:00 / 14:00 / 16:00', price: '¥3 / 人', duration: '约 40 分钟', color: 'linear-gradient(135deg, #0ea5e9, #06b6d4)' },
-  { type: '傍晚班', time: '18:00', price: '¥5 / 人', duration: '约 50 分钟', color: 'linear-gradient(135deg, #f59e0b, #ea580c)' },
-  { type: '夜游班', time: '20:00', price: '¥60 / 人', duration: '约 60 分钟', color: 'linear-gradient(135deg, #7c3aed, #a855f7)' },
-]
+function openRouteCard(route) {
+  currentRoute.value = route
+  routeModalVisible.value = true
+}
 </script>
 
 <template>
@@ -97,24 +129,24 @@ const schedule = [
     <!-- ===== 顶部 Banner ===== -->
     <section
       class="relative flex items-center justify-center overflow-hidden"
-      style="background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 30%, #7dd3fc 70%, #38bdf8 100%); min-height: 420px;"
+      :style="{ backgroundImage: `url(${imgPanorama})`, backgroundSize: 'cover', backgroundPosition: 'center', minHeight: '420px' }"
     >
+      <div class="absolute inset-0 bg-gradient-to-b from-sky-900/40 via-sky-900/30 to-sky-900/60" />
       <!-- 装饰圆 -->
-      <div class="absolute top-[-80px] right-[-60px] w-72 h-72 rounded-full bg-white/20" />
-      <div class="absolute bottom-[-40px] left-[-40px] w-48 h-48 rounded-full bg-white/15" />
-      <div class="absolute top-1/2 left-1/3 w-24 h-24 rounded-full bg-white/10" />
+      <div class="absolute top-[-80px] right-[-60px] w-72 h-72 rounded-full bg-white/10" />
+      <div class="absolute bottom-[-40px] left-[-40px] w-48 h-48 rounded-full bg-white/8" />
 
       <div class="relative z-10 text-center px-5">
-        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-800 tracking-wide mb-4">
-          柳江<span class="text-sky-600">·</span>百里画卷
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white tracking-wide mb-4 drop-shadow-lg">
+          柳江<span class="text-sky-300">·</span>百里画卷
         </h1>
-        <p class="text-base md:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        <p class="text-base md:text-lg text-sky-50/90 max-w-2xl mx-auto leading-relaxed">
           百里柳江是柳州的城市灵魂，核心江段全长8.7公里，串联城市最美的风景线
         </p>
         <div class="mt-8 flex justify-center gap-2">
-          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/60 text-sky-700 backdrop-blur-sm">船游柳江</span>
-          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/60 text-sky-700 backdrop-blur-sm">夜景璀璨</span>
-          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/60 text-sky-700 backdrop-blur-sm">百里画卷</span>
+          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-sky-100 backdrop-blur-sm border border-white/10">船游柳江</span>
+          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-sky-100 backdrop-blur-sm border border-white/10">夜景璀璨</span>
+          <span class="px-4 py-1.5 rounded-full text-sm font-medium bg-white/15 text-sky-100 backdrop-blur-sm border border-white/10">百里画卷</span>
         </div>
       </div>
     </section>
@@ -122,21 +154,10 @@ const schedule = [
     <!-- ===== 柳江简介区 ===== -->
     <section class="max-w-7xl mx-auto px-5 md:px-8 py-12">
       <div class="flex flex-col md:flex-row items-center gap-10">
-        <!-- 左侧占位图 -->
+        <!-- 左侧实景图 -->
         <div class="w-full md:w-1/2 shrink-0">
-          <div
-            class="w-full aspect-[4/3] rounded-2xl"
-            style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 40%, #0ea5e9 100%);"
-          >
-            <div class="w-full h-full flex items-center justify-center">
-              <div class="text-center text-white/70">
-                <svg class="w-16 h-16 mx-auto mb-3 opacity-50" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                </svg>
-                <p class="text-sm">柳江风光</p>
-              </div>
-            </div>
+          <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-lg">
+            <img :src="imgPanorama" alt="百里柳江全景" class="w-full h-full object-cover" />
           </div>
         </div>
 
@@ -160,11 +181,11 @@ const schedule = [
       </div>
     </section>
 
-    <!-- ===== 柳江景点卡片 ===== -->
+    <!-- ===== 柳江景点卡片(实景图) ===== -->
     <section id="spots" class="max-w-7xl mx-auto px-5 md:px-8 py-12">
       <div class="text-center mb-10">
         <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-3">柳江沿线必游景点</h2>
-        <p class="text-slate-500">六处精华，饱览百里柳江的山水人文之美</p>
+        <p class="text-slate-500">八处精华，饱览百里柳江的山水人文之美</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -172,9 +193,9 @@ const schedule = [
           v-for="spot in spots"
           :key="spot.title"
           class="spot-card group cursor-pointer"
+          :style="{ backgroundImage: `url(${spot.image})`, backgroundSize: 'cover', backgroundPosition: 'center' }"
           @click="openDetail(spot)"
         >
-          <div class="spot-bg" :style="{ background: spot.gradient }" />
           <div class="spot-overlay" />
           <span class="spot-tag">{{ spot.tag }}</span>
           <div class="spot-content">
@@ -185,19 +206,20 @@ const schedule = [
       </div>
     </section>
 
-    <!-- ===== 船游时刻表 ===== -->
+    <!-- ===== 船游时刻表(2026网络数据) ===== -->
     <section class="max-w-7xl mx-auto px-5 md:px-8 py-12">
       <div class="text-center mb-10">
-        <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-3">水上公交 & 夜游时刻表</h2>
-        <p class="text-slate-500">参考时刻,以东堤码头现场公布为准</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-3">水上公交 &amp; 夜游时刻表</h2>
+        <p class="text-slate-500">2026年最新数据 · 以东堤/南车渡码头现场公布为准</p>
       </div>
 
       <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-        <div class="hidden md:grid grid-cols-4 gap-0 bg-sky-50 border-b border-sky-100 text-sm font-bold text-sky-900">
+        <div class="hidden md:grid grid-cols-5 gap-0 bg-sky-50 border-b border-sky-100 text-sm font-bold text-sky-900">
           <div class="px-6 py-4">班次类型</div>
-          <div class="px-6 py-4">发船时间</div>
+          <div class="px-6 py-4">运营时间</div>
           <div class="px-6 py-4">票价</div>
-          <div class="px-6 py-4">建议时长</div>
+          <div class="px-6 py-4">时长</div>
+          <div class="px-6 py-4">路线</div>
         </div>
 
         <div
@@ -212,21 +234,25 @@ const schedule = [
           </div>
           <div class="schedule-cell">
             <span class="schedule-cell-label md:hidden">时间</span>
-            <span class="font-bold text-slate-800">{{ s.time }}</span>
+            <span class="font-bold text-slate-800 text-sm">{{ s.time }}</span>
           </div>
           <div class="schedule-cell">
             <span class="schedule-cell-label md:hidden">票价</span>
-            <span class="text-cyan-600 font-bold">{{ s.price }}</span>
+            <span :class="s.price.includes('免费') ? 'text-emerald-600 font-bold' : 'text-cyan-600 font-bold'">{{ s.price }}</span>
           </div>
           <div class="schedule-cell">
             <span class="schedule-cell-label md:hidden">时长</span>
             <span class="text-slate-600">{{ s.duration }}</span>
           </div>
+          <div class="schedule-cell">
+            <span class="schedule-cell-label md:hidden">路线</span>
+            <span class="text-sky-600 text-sm font-medium">{{ s.route }}</span>
+          </div>
         </div>
       </div>
 
       <p class="text-xs text-slate-400 text-center mt-4">
-        * 夜游班次仅周五至周日及节假日开放 · 末班发船前 30 分钟停止售票
+        * 水上公交: 南车渡码头 / 东堤码头均可登船 · 每班限乘32人(含儿童) · 支持微信支付宝扫码 · 现役军人免费
       </p>
     </section>
 
@@ -248,28 +274,42 @@ const schedule = [
       </div>
     </section>
 
-    <!-- ===== 底部 CTA ===== -->
+    <!-- ===== 底部 CTA: 路线小卡片 ===== -->
     <section class="max-w-7xl mx-auto px-5 md:px-8 py-12 mb-8">
       <div
-        class="rounded-2xl p-10 md:p-16 text-center"
+        class="rounded-3xl p-8 md:p-14"
         style="background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0ea5e9 100%);"
       >
-        <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">
-          准备好了吗？百里柳江正等着你
-        </h2>
-        <p class="text-sky-100 mb-8 max-w-lg mx-auto">
-          踏上柳江之旅，感受"城在江中、江在城中"的独特魅力
-        </p>
-        <button
-          class="inline-flex items-center gap-2 px-10 py-4 rounded-full text-lg font-bold text-white shadow-lg transition-all duration-300 hover:scale-105 active:scale-98"
-          style="background: linear-gradient(135deg, #f59e0b, #fb923c);"
-          @click="document.getElementById('spots').scrollIntoView({ behavior: 'smooth' })"
-        >
-          开始你的柳江之旅
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </button>
+        <div class="text-center mb-10">
+          <h2 class="text-2xl md:text-4xl font-extrabold text-white mb-3">
+            准备好了吗？百里柳江正等着你
+          </h2>
+          <p class="text-sky-100/80 max-w-lg mx-auto text-base">
+            点击下方卡片，查看详细游玩路线
+          </p>
+        </div>
+
+        <!-- 3列路线卡片 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div
+            v-for="r in routeCards"
+            :key="r.title"
+            class="route-card cursor-pointer"
+            :style="{ background: r.gradient }"
+            @click="openRouteCard(r)"
+          >
+            <div class="route-card-overlay" />
+            <span class="route-card-tag">{{ r.tag }}</span>
+            <div class="route-card-body">
+              <h4 class="route-card-title">{{ r.title }}</h4>
+              <p class="route-card-desc">{{ r.desc }}</p>
+            </div>
+            <div class="route-card-footer">
+              查看详情
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -283,6 +323,9 @@ const schedule = [
       :tag="currentSpot.tag"
       :rating="currentSpot.rating"
     />
+
+    <!-- ===== CardRouteModal(路线动画) ===== -->
+    <CardRouteModal v-model="routeModalVisible" v-bind="currentRoute || {}" />
 
     <!-- 回到顶部 -->
     <el-backtop :right="24" :bottom="40" />
@@ -300,12 +343,7 @@ const schedule = [
 }
 .spot-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
-}
-
-.spot-bg {
-  position: absolute;
-  inset: 0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
 }
 
 /* 底部渐变遮罩 */
@@ -332,7 +370,7 @@ const schedule = [
   font-size: 12px;
   font-weight: 600;
   color: #fff;
-  background: linear-gradient(135deg, #f59e0b, #fb923c);
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
 }
 
 /* 底部文字 */
@@ -368,7 +406,7 @@ const schedule = [
 
 @media (min-width: 768px) {
   .schedule-row {
-    grid-template-columns: 1.4fr 1.6fr 1fr 1fr;
+    grid-template-columns: 1.2fr 2fr 1fr 0.9fr 1.2fr;
     align-items: center;
   }
 }
@@ -411,6 +449,75 @@ const schedule = [
   border-radius: 20px;
   font-size: 13px;
   font-weight: 700;
+  color: #fff;
+}
+
+/* ===== CTA 路线卡片 ===== */
+.route-card {
+  position: relative;
+  height: 220px;
+  border-radius: 18px;
+  padding: 24px 20px 20px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.route-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+.route-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.45) 100%);
+  pointer-events: none;
+}
+
+.route-card-tag {
+  position: relative;
+  z-index: 2;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255,255,255,0.22);
+  backdrop-filter: blur(4px);
+}
+
+.route-card-body {
+  position: relative;
+  z-index: 2;
+}
+.route-card-title {
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+.route-card-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+}
+
+.route-card-footer {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  align-self: flex-end;
+  transition: gap 0.3s;
+}
+.route-card:hover .route-card-footer {
+  gap: 10px;
   color: #fff;
 }
 </style>
